@@ -5,7 +5,9 @@ export interface IProductDocument extends Document {
   slug: string;
   description: string;
   category: mongoose.Types.ObjectId;
+  subcategorySlug?: string;
   basePrice: number;
+  weightPrices?: Record<string, number>;
   images: string[];
   availableWeights: string[];
   availableFlavours: string[];
@@ -37,9 +39,11 @@ const productSchema = new Schema<IProductDocument>(
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     description: { type: String, required: true },
     category: { type: Schema.Types.ObjectId, ref: 'Category', required: true, index: true },
+    subcategorySlug: { type: String, trim: true, default: '' },
     basePrice: { type: Number, required: true, min: 0 },
+    weightPrices: { type: Schema.Types.Mixed, default: {} },
     images: { type: [String], default: [] },
-    availableWeights: { type: [String], default: ['0.5 kg', '1 kg', '2 kg'] },
+    availableWeights: { type: [String], default: ['500g', '1 kg'] },
     availableFlavours: { type: [String], default: ['Belgian Chocolate', 'Vanilla', 'Red Velvet'] },
     egglessAvailable: { type: Boolean, default: true },
     eggOptionAvailable: { type: Boolean, default: true },

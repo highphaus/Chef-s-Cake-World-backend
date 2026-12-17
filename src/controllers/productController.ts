@@ -28,7 +28,7 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
       branchCode,
       includeInactive,
       page = 1,
-      limit = 50
+      limit = 200
     } = req.query;
 
     const filter: any = {};
@@ -94,7 +94,7 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
     else if (sort === 'newest') sortOptions = { createdAt: -1 };
 
     const pageNum = Math.max(1, Number(page));
-    const limitNum = Math.max(1, Math.min(200, Number(limit)));
+    const limitNum = Math.max(1, Math.min(300, Number(limit)));
     const skip = (pageNum - 1) * limitNum;
 
     const [products, totalCount] = await Promise.all([
@@ -149,7 +149,7 @@ export const getProductBySlug = async (req: Request, res: Response): Promise<voi
       _id: { $ne: product._id },
       isActive: true
     })
-      .select('name slug basePrice images availableWeights averageRating reviewCount egglessAvailable itemType')
+      .select('name slug category subcategorySlug description basePrice weightPrices images availableWeights availableFlavours averageRating reviewCount egglessAvailable eggOptionAvailable ingredients allergens itemType isBestSeller isFeatured')
       .limit(4)
       .lean();
 
