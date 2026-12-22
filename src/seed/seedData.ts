@@ -174,7 +174,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/hero section/389b2411a02123d77893478f9f904dee.jpg',
+        image: '/Cakes/Red-velvet.webp',
         isActive: true
       },
       {

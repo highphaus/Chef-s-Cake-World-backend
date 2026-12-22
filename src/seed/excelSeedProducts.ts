@@ -309,7 +309,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 625,
       "1 kg": 1150
     },
-    "images": [],
+    "images": [
+      "/Cakes/Mexican coffee.jpg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -925,7 +927,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 515,
       "1 kg": 930
     },
-    "images": [],
+    "images": [
+      "/Cakes/Vancho.webp"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -3100,7 +3104,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 370,
       "1 kg": 640
     },
-    "images": [],
+    "images": [
+      "/Cakes/black forest.jpg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -3295,7 +3301,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 560,
       "1 kg": 1040
     },
-    "images": [],
+    "images": [
+      "/Cakes/Red-velvet.webp"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -3529,7 +3537,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 460,
       "1 kg": 820
     },
-    "images": [],
+    "images": [
+      "/Cakes/mango-fruit.webp"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -3950,7 +3960,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 420,
       "1 kg": 740
     },
-    "images": [],
+    "images": [
+      "/Cakes/black forest.jpg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -4219,7 +4231,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 675,
       "1 kg": 1250
     },
-    "images": [],
+    "images": [
+      "/Cakes/Mexican coffee.jpg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -5168,7 +5182,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 625,
       "1 kg": 1150
     },
-    "images": [],
+    "images": [
+      "/Cakes/Italian fudge.jpg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -5245,7 +5261,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 625,
       "1 kg": 1150
     },
-    "images": [],
+    "images": [
+      "/Cakes/Mexican coffee.jpg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
