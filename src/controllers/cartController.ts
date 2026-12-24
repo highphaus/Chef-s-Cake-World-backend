@@ -18,17 +18,13 @@ export const calculateVariantPrice = (basePrice: number, weight: string): number
 
 const recalculateCartTotals = (cart: any) => {
   cart.subtotal = cart.items.reduce((sum: number, item: any) => sum + item.unitPrice * item.quantity, 0);
-
-  // 5% bakery GST
-  cart.tax = Math.round(cart.subtotal * 0.05);
-
-  // delivery fee default or assigned
-  const deliveryFee = cart.deliveryFee || 0;
+  cart.tax = 0;
+  cart.deliveryFee = 0;
 
   // discount
   const discount = Math.min(cart.subtotal, cart.discount || 0);
 
-  cart.totalAmount = Math.max(0, cart.subtotal - discount + deliveryFee + cart.tax);
+  cart.totalAmount = Math.max(0, cart.subtotal - discount);
 };
 
 export const getCart = async (req: AuthenticatedRequest, res: Response): Promise<void> => {

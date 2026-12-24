@@ -33,7 +33,7 @@ const settingsSchema = new Schema<ISettingsDocument>(
     email: { type: String, default: 'contact@chefscakeworld.com' },
     phone: { type: String, default: '+91 98470 12345' },
     whatsappNumber: { type: String, default: '+91 98470 12345' },
-    address: { type: String, default: 'Near KSRTC Bus Stand, Main Road, Attingal, Kerala 695101' },
+    address: { type: String, default: 'Alamcode Junction, NH66, Thiruvananthapuram, Kerala 695102' },
     gstNumber: { type: String, default: '32AAAAA0000A1Z5' },
     fssaiNumber: { type: String, default: '11521000000123' },
     socialLinks: {
@@ -46,7 +46,7 @@ const settingsSchema = new Schema<ISettingsDocument>(
       text: { type: String, default: 'Special Celebration Offer: Get 10% OFF on all Birthday & Custom Designer Cakes! Use code: CHEF10' },
       link: { type: String, default: '/cakes' }
     },
-    taxRatePercent: { type: Number, default: 5 },
+    taxRatePercent: { type: Number, default: 0 },
     codEnabled: { type: Boolean, default: true },
     deliveryEnabled: { type: Boolean, default: true }
   },

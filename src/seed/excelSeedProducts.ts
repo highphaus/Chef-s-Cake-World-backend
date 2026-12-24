@@ -3938,7 +3938,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 500,
       "1 Piece": 25
     },
-    "images": [],
+    "images": [
+      "/Cakes/Plum cake/Plum cake.png"
+    ],
     "availableWeights": [
       "400g",
       "800g",
@@ -3959,12 +3961,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 47
+    "averageRating": 4.95,
+    "reviewCount": 84
   },
   {
     "name": "Rich Plum",
@@ -3981,7 +3983,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 45
     },
     "images": [
-      "/Hero/Mobiles/03M (1).png"
+      "/Cakes/Plum cake/Rich Plum.png"
     ],
     "availableWeights": [
       "400g",
@@ -4024,7 +4026,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1000,
       "1 Piece": 50
     },
-    "images": [],
+    "images": [
+      "/Cakes/Plum cake/Exotic plum cake.png"
+    ],
     "availableWeights": [
       "400g",
       "800g",
@@ -4045,12 +4049,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 46
+    "averageRating": 4.95,
+    "reviewCount": 82
   },
   {
     "name": "Plum Jealousy",
@@ -4066,7 +4070,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1100,
       "1 Piece": 55
     },
-    "images": [],
+    "images": [
+      "/Cakes/Plum cake/Jealousy.png"
+    ],
     "availableWeights": [
       "400g",
       "800g",
@@ -4087,12 +4093,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
+    "isBestSeller": true,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 46
+    "averageRating": 4.95,
+    "reviewCount": 81
   },
   {
     "name": "Dates & Carrot",
@@ -4108,7 +4114,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 560,
       "1 Piece": 28
     },
-    "images": [],
+    "images": [
+      "/Cakes/Plum cake/Carrot & Dates.png"
+    ],
     "availableWeights": [
       "400g",
       "800g",
@@ -4129,12 +4137,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 45
+    "averageRating": 4.95,
+    "reviewCount": 95
   },
   {
     "name": "Rum Cake",
@@ -4234,7 +4242,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 600,
       "1 Piece": 30
     },
-    "images": [],
+    "images": [
+      "/Cakes/Plum cake/banana.png"
+    ],
     "availableWeights": [
       "400g",
       "800g",
@@ -4254,12 +4264,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
+    "isBestSeller": true,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 44
+    "averageRating": 4.95,
+    "reviewCount": 92
   },
   {
     "name": "Pineapple Cake",
@@ -4275,7 +4285,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 600,
       "1 Piece": 30
     },
-    "images": [],
+    "images": [
+      "/Cakes/Plum cake/Pineapple plum.png"
+    ],
     "availableWeights": [
       "400g",
       "800g",
@@ -4295,12 +4307,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 44
+    "averageRating": 4.95,
+    "reviewCount": 91
   },
   {
     "name": "White Forest",

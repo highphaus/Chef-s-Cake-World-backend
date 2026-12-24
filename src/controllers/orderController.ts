@@ -79,13 +79,13 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
         if (firstActive) return firstActive;
       }
       return {
-        _id: branchInfo?.branchCode || selectedBranchId || 'CCW-KL-01',
-        name: branchInfo?.name || "Chef's Cake World - Attingal Main",
+        _id: branchInfo?.branchCode || selectedBranchId || 'CCW-KL-07',
+        name: branchInfo?.name || "Chef's Cake World, Alamcode",
         phone: branchInfo?.phone || '+91 98479 60677',
-        address: branchInfo?.address || 'Near Attingal Town Bus Stand, Trivandrum, Kerala',
-        city: branchInfo?.city || 'Attingal',
+        address: branchInfo?.address || 'Alamcode Junction, NH66, Trivandrum, Kerala',
+        city: branchInfo?.city || 'Alamcode',
         state: 'Kerala',
-        pincode: deliveryAddress?.pincode || '695101',
+        pincode: deliveryAddress?.pincode || '695102',
         isActive: true,
       };
     };
@@ -106,11 +106,10 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
 
       if (resolution.isServiceable && resolution.selectedBranch) {
         branchDoc = resolution.selectedBranch;
-        deliveryFee = resolution.deliveryFee;
       } else {
         branchDoc = await findFallbackBranch();
-        deliveryFee = typeof req.body.deliveryFee === 'number' ? req.body.deliveryFee : 49;
       }
+      deliveryFee = 0;
     }
 
     if (!branchDoc || branchDoc.isActive === false) {
@@ -203,8 +202,8 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       });
     }
 
-    // Taxes (5% GST) & Verified Coupon Discount
-    const tax = Math.round(calculatedSubtotal * 0.05);
+    // No GST or delivery surcharge applied
+    const tax = 0;
     const cleanCoupon = String(couponCode || '').trim().toUpperCase();
     const couponRule = COUPON_RULES[cleanCoupon];
     let discount = 0;
@@ -217,7 +216,7 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
     } else if (req.body.discount) {
       discount = Math.min(calculatedSubtotal, Math.max(0, Number(req.body.discount) || 0));
     }
-    const totalAmount = Math.max(0, calculatedSubtotal - discount + deliveryFee + tax);
+    const totalAmount = Math.max(0, calculatedSubtotal - discount);
 
     // Unique order number: honor client-supplied CCW-... reference if unused, else generate
     const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
@@ -234,9 +233,9 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       house: deliveryAddress?.house || (deliveryType === 'PICKUP' ? 'Store Pickup' : 'Address'),
       street: deliveryAddress?.street || branchDoc.address || 'Main Road',
       area: deliveryAddress?.area || deliveryAddress?.city || branchDoc.city || 'Kerala',
-      city: deliveryAddress?.city || branchDoc.city || 'Attingal',
+      city: deliveryAddress?.city || branchDoc.city || 'Alamcode',
       state: deliveryAddress?.state || branchDoc.state || 'Kerala',
-      pincode: deliveryAddress?.pincode || branchDoc.pincode || '695101',
+      pincode: deliveryAddress?.pincode || branchDoc.pincode || '695102',
       landmark: deliveryAddress?.landmark || '',
       deliveryInstructions: deliveryAddress?.deliveryInstructions || '',
     };
