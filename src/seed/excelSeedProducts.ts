@@ -349,7 +349,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1020
     },
     "images": [
-      "/Cakes/Nutty Bubble.jpeg"
+      "/Cakes/Nutty Bubble.webp"
     ],
     "availableWeights": [
       "500g",
@@ -428,7 +428,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1180
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 9.29.50 PM.jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.29.50 PM.webp"
     ],
     "availableWeights": [
       "500g",
@@ -586,7 +586,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1400
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 9.22.21 PM.jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.22.21 PM.webp"
     ],
     "availableWeights": [
       "500g",
@@ -669,7 +669,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1150
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 4.25.44 PM.jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 4.25.44 PM.webp"
     ],
     "availableWeights": [
       "500g",
@@ -905,7 +905,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1020
     },
     "images": [
-      "/Cakes/12.jpg"
+      "/Cakes/12.webp"
     ],
     "availableWeights": [
       "500g",
@@ -946,7 +946,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1150
     },
     "images": [
-      "/Cakes/Mexican coffee.jpg"
+      "/Cakes/Mexican coffee.webp"
     ],
     "availableWeights": [
       "500g",
@@ -1143,7 +1143,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1010
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 8.05.34 PM.jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 8.05.34 PM.webp"
     ],
     "availableWeights": [
       "500g",
@@ -1219,7 +1219,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1100
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 4.25.45 PM (1).jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 4.25.45 PM (1).webp"
     ],
     "availableWeights": [
       "500g",
@@ -1260,7 +1260,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1100
     },
     "images": [
-      "/Cakes/6.jpg"
+      "/Cakes/6.webp"
     ],
     "availableWeights": [
       "500g",
@@ -1302,7 +1302,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1250
     },
     "images": [
-      "/Cakes/9.jpg.jpeg"
+      "/Cakes/9.jpg.webp"
     ],
     "availableWeights": [
       "500g",
@@ -1342,7 +1342,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1040
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 4.25.45 PM.jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 4.25.45 PM.webp"
     ],
     "availableWeights": [
       "500g",
@@ -1383,7 +1383,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1000
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 9.01.25 PM.jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.01.25 PM.webp"
     ],
     "availableWeights": [
       "500g",
@@ -2117,7 +2117,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1030
     },
     "images": [
-      "/Cakes/10.jpg.jpeg"
+      "/Cakes/10.jpg.webp"
     ],
     "availableWeights": [
       "500g",
@@ -2195,7 +2195,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1040
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 9.12.19 PM.jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.12.19 PM.webp"
     ],
     "availableWeights": [
       "500g",
@@ -2235,7 +2235,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 820
     },
     "images": [
-      "/Cakes/Mango.jpeg"
+      "/Cakes/Mango.webp"
     ],
     "availableWeights": [
       "500g",
@@ -2275,7 +2275,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 820
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 9.18.19 PM.jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.18.19 PM.webp"
     ],
     "availableWeights": [
       "500g",
@@ -2544,7 +2544,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 820
     },
     "images": [
-      "/Cakes/11.jpg.jpeg"
+      "/Cakes/11.jpg.webp"
     ],
     "availableWeights": [
       "500g",
@@ -2622,7 +2622,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 640
     },
     "images": [
-      "/Cakes/black forest.jpg"
+      "/Cakes/black forest.webp"
     ],
     "availableWeights": [
       "500g",
@@ -2664,7 +2664,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 670
     },
     "images": [
-      "/Cakes/White Forest.jpeg"
+      "/Cakes/White Forest.webp"
     ],
     "availableWeights": [
       "500g",
@@ -2782,7 +2782,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 800
     },
     "images": [
-      "/Cakes/WhatsApp Image 2026-12-23 at 8.57.43 PM.jpeg"
+      "/Cakes/WhatsApp Image 2026-12-23 at 8.57.43 PM.webp"
     ],
     "availableWeights": [
       "500g",
@@ -2823,7 +2823,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1040
     },
     "images": [
-      "/Cakes/Red Velvet.jpg"
+      "/Cakes/Red Velvet.webp"
     ],
     "availableWeights": [
       "500g",
@@ -3252,7 +3252,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1150
     },
     "images": [
-      "/Cakes/Italian fudge.jpeg"
+      "/Cakes/Italian fudge.webp"
     ],
     "availableWeights": [
       "500g",
@@ -3939,7 +3939,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 25
     },
     "images": [
-      "/Cakes/Plum cake/Plum cake.png"
+      "/Cakes/Plum cake/Plum cake.webp"
     ],
     "availableWeights": [
       "400g",
@@ -3983,7 +3983,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 45
     },
     "images": [
-      "/Cakes/Plum cake/Rich Plum.png"
+      "/Cakes/Plum cake/Rich Plum.webp"
     ],
     "availableWeights": [
       "400g",
@@ -4027,7 +4027,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 50
     },
     "images": [
-      "/Cakes/Plum cake/Exotic plum cake.png"
+      "/Cakes/Plum cake/Exotic plum cake.webp"
     ],
     "availableWeights": [
       "400g",
@@ -4071,7 +4071,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 55
     },
     "images": [
-      "/Cakes/Plum cake/Jealousy.png"
+      "/Cakes/Plum cake/Jealousy.webp"
     ],
     "availableWeights": [
       "400g",
@@ -4115,7 +4115,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 28
     },
     "images": [
-      "/Cakes/Plum cake/Carrot & Dates.png"
+      "/Cakes/Plum cake/Carrot & Dates.webp"
     ],
     "availableWeights": [
       "400g",
@@ -4159,7 +4159,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 30
     },
     "images": [
-      "/Cakes/Plum cake/Rum.png"
+      "/Cakes/Plum cake/Rum.webp"
     ],
     "availableWeights": [
       "400g",
@@ -4203,7 +4203,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 35
     },
     "images": [
-      "/Cakes/Plum cake/Rum & Raisins.png"
+      "/Cakes/Plum cake/Rum & Raisins.webp"
     ],
     "availableWeights": [
       "400g",
@@ -4247,7 +4247,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 30
     },
     "images": [
-      "/Cakes/Plum cake/banana.png"
+      "/Cakes/Plum cake/banana.webp"
     ],
     "availableWeights": [
       "400g",
@@ -4290,7 +4290,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 Piece": 30
     },
     "images": [
-      "/Cakes/Plum cake/Pineapple plum.png"
+      "/Cakes/Plum cake/Pineapple plum.webp"
     ],
     "availableWeights": [
       "400g",

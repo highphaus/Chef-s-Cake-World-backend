@@ -68,7 +68,7 @@ const branchSchema = new Schema<IBranchDocument>(
     ],
     openingHours: { type: String, default: '09:00 AM - 11:00 PM' },
     landmark: { type: String, default: '' },
-    image: { type: String, default: '/Branches/Ambalathinkara.png' },
+    image: { type: String, default: '/Branches/Ambalathinkara.webp' },
     imageZoomOut: { type: Boolean, default: false },
     operatingDays: { type: [String], default: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] },
     branchManager: { type: Schema.Types.ObjectId, ref: 'User', default: null },

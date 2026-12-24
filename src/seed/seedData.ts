@@ -78,7 +78,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 11:00 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Ambalathinkara.png',
+        image: '/Branches/Ambalathinkara.webp',
         isActive: true
       },
       {
@@ -97,7 +97,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/kumarapuram.png',
+        image: '/Branches/kumarapuram.webp',
         isActive: true
       },
       {
@@ -116,7 +116,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Ulloor.png',
+        image: '/Branches/Ulloor.webp',
         isActive: true
       },
       {
@@ -135,7 +135,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Vattapaara.png',
+        image: '/Branches/Vattapaara.webp',
         isActive: true
       },
       {
@@ -154,7 +154,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 11:00 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Vetturoad.png',
+        image: '/Branches/Vetturoad.webp',
         imageZoomOut: false,
         isActive: true
       },
@@ -174,7 +174,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Alamcode.png',
+        image: '/Branches/Alamcode.webp',
         isActive: true
       },
       {
