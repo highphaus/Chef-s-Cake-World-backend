@@ -30,6 +30,8 @@ export const createApp = (): Application => {
     'http://127.0.0.1:3001',
     'https://www.chefscakeworld.com',
     'https://chefscakeworld.com',
+    'https://chefscakeworld.vercel.app',
+    'https://chef-s-cake-world.vercel.app',
     process.env.CLIENT_URL || ''
   ].filter(Boolean);
 

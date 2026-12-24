@@ -48,7 +48,7 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
     }
 
     if (category) {
-      const catDoc = await Category.findOne({ slug: category }).select('_id').lean();
+      const catDoc = await Category.findOne({ slug: String(category) }).select('_id').lean();
       if (catDoc) {
         filter.category = catDoc._id;
       }
@@ -288,7 +288,7 @@ export const createProductReview = async (req: AuthenticatedRequest, res: Respon
 
     const review = await Review.create({
       productId: product._id,
-      userId: req.user?._id || null,
+      userId: req.user?._id,
       userName,
       rating: Math.round(rating),
       title,

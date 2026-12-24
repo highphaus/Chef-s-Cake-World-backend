@@ -179,7 +179,7 @@ export const createStoreAdmin = async (req: AuthenticatedRequest, res: Response)
       phone: String(phone).trim(),
       password: String(password),
       role: role === UserRole.BRANCH_STAFF ? UserRole.BRANCH_STAFF : UserRole.BRANCH_MANAGER,
-      branchId: branchDoc?._id || null,
+      branchId: branchDoc?._id,
       branchCode: cleanCode,
       isActive: Boolean(isActive)
     });

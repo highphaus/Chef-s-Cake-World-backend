@@ -67,7 +67,7 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
     }
 
     // Backend-verified batch lookup & recalculation of every cake item (avoids N+1 queries)
-    const productIds = Array.from(new Set(items.map((i: any) => String(i.productId))));
+    const productIds = Array.from(new Set<string>(items.map((i: any) => String(i.productId))));
     const foundProducts = await Product.find({ _id: { $in: productIds }, isActive: true })
       .select('name slug basePrice images isActive')
       .lean();
