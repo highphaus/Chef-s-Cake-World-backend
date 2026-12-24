@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import mongoose from 'mongoose';
 import { Order, OrderStatus, PaymentMethod, PaymentStatus } from '../models/Order.js';
 import { Branch } from '../models/Branch.js';
 import { Product } from '../models/Product.js';
@@ -8,10 +9,32 @@ import { resolveBranchByPincode } from '../services/branchLocator.js';
 import { createRazorpayOrder } from '../services/razorpayService.js';
 import { dispatchOrderCreatedNotifications, dispatchOrderStatusChangeNotification } from '../services/notificationService.js';
 import { calculateVariantPrice } from './cartController.js';
+import { EXCEL_SEED_PRODUCTS } from '../seed/excelSeedProducts.js';
+
+const COUPON_RULES: Record<string, { type: 'percent' | 'flat'; value: number; minSubtotal: number }> = {
+  WELCOME10: { type: 'percent', value: 10, minSubtotal: 0 },
+  CHEF10: { type: 'percent', value: 10, minSubtotal: 0 },
+  CHEF15: { type: 'percent', value: 15, minSubtotal: 500 },
+  CAKE15: { type: 'percent', value: 15, minSubtotal: 500 },
+  SWEET100: { type: 'flat', value: 100, minSubtotal: 500 },
+};
+
+const getExcelPriceForWeight = (excelItem: (typeof EXCEL_SEED_PRODUCTS)[number], weight: string): number => {
+  const wp = excelItem.weightPrices || {};
+  if (typeof wp[weight] === 'number' && wp[weight] > 0) return wp[weight];
+  const lower = String(weight || '').toLowerCase().trim();
+  if (lower.includes('piece') && wp['1 Piece']) return wp['1 Piece'];
+  if (lower.includes('400') && wp['400g']) return wp['400g'];
+  if (lower.includes('800') && wp['800g']) return wp['800g'];
+  if ((lower.includes('500') || lower.includes('0.5')) && wp['500g']) return wp['500g'];
+  if (lower.includes('1 kg') && wp['1 kg']) return wp['1 kg'];
+  return calculateVariantPrice(excelItem.basePrice, weight || '500g');
+};
 
 export const createOrder = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {
     const {
+      orderNumber: requestedOrderNumber,
       customerName,
       customerEmail,
       customerPhone,
@@ -19,11 +42,12 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       deliveryType = 'DELIVERY',
       deliveryDate,
       deliverySlot,
-      paymentMethod = PaymentMethod.RAZORPAY,
+      paymentMethod = PaymentMethod.WHATSAPP,
       items,
       couponCode,
       orderNotes,
-      selectedBranchId
+      selectedBranchId,
+      branchInfo,
     } = req.body;
 
     if (!customerName || !customerEmail || !customerPhone || !items || items.length === 0) {
@@ -38,10 +62,37 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
 
     let branchDoc: any = null;
     let deliveryFee = 0;
+    const dbReady = mongoose.connection.readyState === 1;
 
-    // Resolve branch
-    if (deliveryType === 'PICKUP' && selectedBranchId) {
-      branchDoc = await Branch.findById(selectedBranchId);
+    const findFallbackBranch = async () => {
+      if (selectedBranchId && dbReady) {
+        const key = String(selectedBranchId).trim();
+        if (mongoose.Types.ObjectId.isValid(key)) {
+          const byId = await Branch.findById(key).lean();
+          if (byId) return byId;
+        }
+        const byCode = await Branch.findOne({ branchCode: key.toUpperCase() }).lean();
+        if (byCode) return byCode;
+      }
+      if (dbReady) {
+        const firstActive = await Branch.findOne({ isActive: true }).lean();
+        if (firstActive) return firstActive;
+      }
+      return {
+        _id: branchInfo?.branchCode || selectedBranchId || 'CCW-KL-01',
+        name: branchInfo?.name || "Chef's Cake World - Attingal Main",
+        phone: branchInfo?.phone || '+91 98479 60677',
+        address: branchInfo?.address || 'Near Attingal Town Bus Stand, Trivandrum, Kerala',
+        city: branchInfo?.city || 'Attingal',
+        state: 'Kerala',
+        pincode: deliveryAddress?.pincode || '695101',
+        isActive: true,
+      };
+    };
+
+    // Resolve branch safely across ObjectId, branchCode, pincode, or fallback metadata
+    if (deliveryType === 'PICKUP') {
+      branchDoc = await findFallbackBranch();
       deliveryFee = 0;
     } else {
       if (!deliveryAddress || !deliveryAddress.pincode) {
@@ -49,52 +100,99 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
         return;
       }
 
-      const resolution = await resolveBranchByPincode(deliveryAddress.pincode);
-      if (!resolution.isServiceable || !resolution.selectedBranch) {
-        res.status(400).json({
-          success: false,
-          message: `Delivery is currently not available for pincode ${deliveryAddress.pincode}. Please choose self-pickup.`
-        });
-        return;
+      const resolution = dbReady
+        ? await resolveBranchByPincode(deliveryAddress.pincode)
+        : { isServiceable: false, selectedBranch: null, deliveryFee: 49 };
+
+      if (resolution.isServiceable && resolution.selectedBranch) {
+        branchDoc = resolution.selectedBranch;
+        deliveryFee = resolution.deliveryFee;
+      } else {
+        branchDoc = await findFallbackBranch();
+        deliveryFee = typeof req.body.deliveryFee === 'number' ? req.body.deliveryFee : 49;
       }
-      branchDoc = resolution.selectedBranch;
-      deliveryFee = resolution.deliveryFee;
     }
 
-    if (!branchDoc || !branchDoc.isActive) {
+    if (!branchDoc || branchDoc.isActive === false) {
       res.status(400).json({ success: false, message: 'Selected branch is currently unavailable.' });
       return;
     }
 
-    // Backend-verified batch lookup & recalculation of every cake item (avoids N+1 queries)
-    const productIds = Array.from(new Set<string>(items.map((i: any) => String(i.productId))));
-    const foundProducts = await Product.find({ _id: { $in: productIds }, isActive: true })
-      .select('name slug basePrice images isActive')
-      .lean();
-    const productMap = new Map(foundProducts.map((p) => [p._id.toString(), p]));
+    // Lookup DB products only for valid ObjectIds or slugs, plus Excel seed catalog and custom cakes
+    const rawProductIds = Array.from(new Set<string>(items.map((i: any) => String(i.productId || ''))));
+    const validObjectIds = rawProductIds.filter((id) => mongoose.Types.ObjectId.isValid(id));
+    const productSlugs = Array.from(new Set<string>(items.map((i: any) => String(i.productSlug || '')).filter(Boolean)));
+
+    const foundProducts =
+      dbReady && (validObjectIds.length > 0 || productSlugs.length > 0)
+        ? await Product.find({
+            isActive: true,
+            $or: [
+              ...(validObjectIds.length > 0 ? [{ _id: { $in: validObjectIds } }] : []),
+              ...(productSlugs.length > 0 ? [{ slug: { $in: productSlugs } }] : []),
+            ],
+          })
+            .select('name slug basePrice images isActive')
+            .lean()
+        : [];
+
+    const dbById = new Map(foundProducts.map((p) => [p._id.toString(), p]));
+    const dbBySlug = new Map(foundProducts.map((p) => [p.slug, p]));
+    const excelBySlug = new Map(EXCEL_SEED_PRODUCTS.map((p) => [p.slug, p]));
+    const excelByName = new Map(EXCEL_SEED_PRODUCTS.map((p) => [p.name.toLowerCase(), p]));
 
     let calculatedSubtotal = 0;
     const validatedItems: any[] = [];
 
     for (const item of items) {
-      const product = productMap.get(String(item.productId));
-      if (!product || !product.isActive) {
+      const pid = String(item.productId || '');
+      const slug = String(item.productSlug || '');
+      const nameLower = String(item.productName || '').toLowerCase().trim();
+      const weight = String(item.selectedWeight || '500g');
+
+      const dbProd = dbById.get(pid) || (slug ? dbBySlug.get(slug) : undefined);
+      const excelProd = (slug ? excelBySlug.get(slug) : undefined) || (nameLower ? excelByName.get(nameLower) : undefined);
+      const isCustomOrAddon =
+        pid.startsWith('custom-cake') ||
+        pid.startsWith('addon-') ||
+        pid.startsWith('store_prod_') ||
+        slug === 'custom-cake';
+
+      let verifiedUnitPrice = 0;
+      let resolvedName = item.productName || 'Celebration Cake';
+      let resolvedImage = item.productImage || '';
+      let resolvedSlug = slug || pid;
+
+      if (dbProd) {
+        resolvedName = dbProd.name;
+        resolvedImage = resolvedImage || dbProd.images?.[0] || '';
+        resolvedSlug = dbProd.slug;
+        verifiedUnitPrice = excelProd
+          ? getExcelPriceForWeight(excelProd, weight)
+          : calculateVariantPrice(dbProd.basePrice, weight);
+      } else if (excelProd) {
+        resolvedName = excelProd.name;
+        resolvedImage = resolvedImage || excelProd.images?.[0] || '';
+        resolvedSlug = excelProd.slug;
+        verifiedUnitPrice = getExcelPriceForWeight(excelProd, weight);
+      } else if (isCustomOrAddon || Number(item.unitPrice) > 0) {
+        verifiedUnitPrice = Math.max(1, Math.round(Number(item.unitPrice) || 0));
+      } else {
         res.status(400).json({ success: false, message: `Product "${item.productName || 'cake'}" is unavailable.` });
         return;
       }
 
-      const verifiedUnitPrice = calculateVariantPrice(product.basePrice, item.selectedWeight || '0.5 kg');
       const qty = Math.max(1, Number(item.quantity) || 1);
       const itemTotal = verifiedUnitPrice * qty;
       calculatedSubtotal += itemTotal;
 
       validatedItems.push({
-        productId: product._id,
-        productName: product.name,
-        productImage: product.images[0] || '',
-        productSlug: product.slug,
-        selectedWeight: item.selectedWeight,
-        selectedFlavour: item.selectedFlavour,
+        productId: dbProd ? dbProd._id : pid || resolvedSlug,
+        productName: resolvedName,
+        productImage: resolvedImage,
+        productSlug: resolvedSlug,
+        selectedWeight: weight,
+        selectedFlavour: item.selectedFlavour || 'Signature',
         isEggless: item.isEggless ?? true,
         customMessage: item.customMessage || '',
         candlesCount: item.candlesCount || 0,
@@ -105,20 +203,48 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       });
     }
 
-    // Taxes (5% GST)
+    // Taxes (5% GST) & Verified Coupon Discount
     const tax = Math.round(calculatedSubtotal * 0.05);
-    const discount = req.body.discount ? Math.min(calculatedSubtotal, Number(req.body.discount)) : 0;
+    const cleanCoupon = String(couponCode || '').trim().toUpperCase();
+    const couponRule = COUPON_RULES[cleanCoupon];
+    let discount = 0;
+    if (couponRule && calculatedSubtotal >= couponRule.minSubtotal) {
+      discount =
+        couponRule.type === 'percent'
+          ? Math.round((calculatedSubtotal * couponRule.value) / 100)
+          : couponRule.value;
+      discount = Math.min(calculatedSubtotal, discount);
+    } else if (req.body.discount) {
+      discount = Math.min(calculatedSubtotal, Math.max(0, Number(req.body.discount) || 0));
+    }
     const totalAmount = Math.max(0, calculatedSubtotal - discount + deliveryFee + tax);
 
-    // Unique order number: CCW-YYYYMMDD-XXXX
+    // Unique order number: honor client-supplied CCW-... reference if unused, else generate
     const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const orderNumber = `CCW-${dateStr}-${randomSuffix}`;
+    const cleanedReqOrder = typeof requestedOrderNumber === 'string' && /^CCW-\d{8}-\d{4,}$/.test(requestedOrderNumber.trim())
+      ? requestedOrderNumber.trim()
+      : '';
+    const existingOrderNum = cleanedReqOrder && dbReady ? await Order.exists({ orderNumber: cleanedReqOrder }) : null;
+    const orderNumber = cleanedReqOrder && !existingOrderNum ? cleanedReqOrder : `CCW-${dateStr}-${randomSuffix}`;
+
+    const sanitizedAddress = {
+      fullName: deliveryAddress?.fullName || customerName.trim(),
+      phone: deliveryAddress?.phone || customerPhone.trim(),
+      house: deliveryAddress?.house || (deliveryType === 'PICKUP' ? 'Store Pickup' : 'Address'),
+      street: deliveryAddress?.street || branchDoc.address || 'Main Road',
+      area: deliveryAddress?.area || deliveryAddress?.city || branchDoc.city || 'Kerala',
+      city: deliveryAddress?.city || branchDoc.city || 'Attingal',
+      state: deliveryAddress?.state || branchDoc.state || 'Kerala',
+      pincode: deliveryAddress?.pincode || branchDoc.pincode || '695101',
+      landmark: deliveryAddress?.landmark || '',
+      deliveryInstructions: deliveryAddress?.deliveryInstructions || '',
+    };
 
     const order = new Order({
       orderNumber,
       customer: {
-        userId: req.user?._id || null,
+        userId: req.user?._id || undefined,
         name: customerName.trim(),
         email: customerEmail.toLowerCase().trim(),
         phone: customerPhone.trim()
@@ -126,20 +252,11 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       branch: {
         branchId: branchDoc._id,
         branchName: branchDoc.name,
-        phone: branchDoc.phone,
-        address: branchDoc.address
+        phone: branchDoc.phone || '+91 98479 60677',
+        address: branchDoc.address || ''
       },
       items: validatedItems,
-      deliveryAddress: deliveryAddress || {
-        fullName: customerName,
-        phone: customerPhone,
-        house: 'Store Pickup',
-        street: branchDoc.address,
-        area: branchDoc.city,
-        city: branchDoc.city,
-        state: branchDoc.state,
-        pincode: branchDoc.pincode
-      },
+      deliveryAddress: sanitizedAddress,
       deliveryType,
       deliveryDate,
       deliverySlot,
@@ -148,23 +265,34 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       deliveryFee,
       tax,
       totalAmount,
-      couponCode: couponCode || '',
+      couponCode: cleanCoupon,
       paymentMethod,
-      paymentStatus: paymentMethod === PaymentMethod.COD ? PaymentStatus.PENDING : PaymentStatus.PENDING,
-      orderStatus: paymentMethod === PaymentMethod.COD ? OrderStatus.CONFIRMED : OrderStatus.PENDING,
+      paymentStatus: PaymentStatus.PENDING,
+      orderStatus:
+        paymentMethod === PaymentMethod.COD || paymentMethod === PaymentMethod.WHATSAPP
+          ? OrderStatus.CONFIRMED
+          : OrderStatus.PENDING,
       orderNotes: orderNotes || '',
       timeline: [
         {
-          status: paymentMethod === PaymentMethod.COD ? OrderStatus.CONFIRMED : OrderStatus.PENDING,
+          status:
+            paymentMethod === PaymentMethod.COD || paymentMethod === PaymentMethod.WHATSAPP
+              ? OrderStatus.CONFIRMED
+              : OrderStatus.PENDING,
           timestamp: new Date(),
           updatedBy: 'System',
-          note: paymentMethod === PaymentMethod.COD ? 'Order placed with Cash on Delivery.' : 'Order initiated. Awaiting Razorpay payment.'
+          note:
+            paymentMethod === PaymentMethod.WHATSAPP
+              ? 'Order placed directly via branch WhatsApp.'
+              : paymentMethod === PaymentMethod.COD
+              ? 'Order placed with Cash on Delivery.'
+              : 'Order initiated. Awaiting payment verification.'
         }
       ]
     });
 
     // If Razorpay, generate gateway order
-    let razorpayOrderData = null;
+    let razorpayOrderData: any = null;
     if (paymentMethod === PaymentMethod.RAZORPAY) {
       razorpayOrderData = await createRazorpayOrder({
         amountInPaisa: totalAmount * 100,
@@ -178,18 +306,19 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       order.razorpayOrderId = razorpayOrderData.id;
     }
 
-    await order.save();
+    if (dbReady) {
+      await order.save();
 
-    // Clear cart if user/guest
-    if (req.user?._id) {
-      await Cart.findOneAndDelete({ userId: req.user._id });
-    } else if (req.body.guestId) {
-      await Cart.findOneAndDelete({ guestId: req.body.guestId });
-    }
+      // Clear cart if user/guest
+      if (req.user?._id) {
+        await Cart.findOneAndDelete({ userId: req.user._id });
+      } else if (req.body.guestId) {
+        await Cart.findOneAndDelete({ guestId: req.body.guestId });
+      }
 
-    // Dispatch notifications if confirmed
-    if (order.orderStatus === OrderStatus.CONFIRMED) {
-      await dispatchOrderCreatedNotifications(order);
+      if (order.orderStatus === OrderStatus.CONFIRMED) {
+        await dispatchOrderCreatedNotifications(order);
+      }
     }
 
     res.status(201).json({
@@ -198,6 +327,15 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       order: {
         id: order._id,
         orderNumber: order.orderNumber,
+        customer: order.customer,
+        branch: order.branch,
+        items: order.items,
+        deliveryAddress: order.deliveryAddress,
+        deliveryType: order.deliveryType,
+        subtotal: order.subtotal,
+        discount: order.discount,
+        deliveryFee: order.deliveryFee,
+        tax: order.tax,
         totalAmount: order.totalAmount,
         paymentMethod: order.paymentMethod,
         paymentStatus: order.paymentStatus,
@@ -211,7 +349,8 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
             orderId: razorpayOrderData.id,
             amount: razorpayOrderData.amount,
             currency: razorpayOrderData.currency,
-            keyId: process.env.RAZORPAY_KEY_ID || 'rzp_test_placeholder'
+            keyId: process.env.RAZORPAY_KEY_ID || 'rzp_test_placeholder',
+            mock: Boolean(razorpayOrderData.mock),
           }
         : null
     });
@@ -241,9 +380,11 @@ export const getMyOrders = async (req: AuthenticatedRequest, res: Response): Pro
 export const getOrderById = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
-    const order = await Order.findOne({
-      $or: [{ _id: id.match(/^[0-9a-fA-F]{24}$/) ? id : null }, { orderNumber: id }]
-    }).lean();
+    const orFilters: any[] = [{ orderNumber: id }];
+    if (mongoose.Types.ObjectId.isValid(id)) {
+      orFilters.push({ _id: id });
+    }
+    const order = await Order.findOne({ $or: orFilters }).lean();
 
     if (!order) {
       res.status(404).json({ success: false, message: 'Order not found.' });

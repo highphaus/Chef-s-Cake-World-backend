@@ -22,11 +22,12 @@ export enum PaymentStatus {
 
 export enum PaymentMethod {
   RAZORPAY = 'RAZORPAY',
-  COD = 'COD'
+  COD = 'COD',
+  WHATSAPP = 'WHATSAPP'
 }
 
 export interface IOrderItem {
-  productId: mongoose.Types.ObjectId;
+  productId: mongoose.Types.ObjectId | string;
   productName: string;
   productImage: string;
   productSlug: string;
@@ -57,7 +58,7 @@ export interface IOrderDocument extends Document {
     phone: string;
   };
   branch: {
-    branchId: mongoose.Types.ObjectId;
+    branchId: mongoose.Types.ObjectId | string;
     branchName: string;
     phone: string;
     address: string;
@@ -105,14 +106,14 @@ const orderSchema = new Schema<IOrderDocument>(
       phone: { type: String, required: true }
     },
     branch: {
-      branchId: { type: Schema.Types.ObjectId, ref: 'Branch', required: true, index: true },
+      branchId: { type: Schema.Types.Mixed, required: true, index: true },
       branchName: { type: String, required: true },
       phone: { type: String, required: true },
       address: { type: String, required: true }
     },
     items: [
       {
-        productId: { type: Schema.Types.ObjectId, ref: 'Product', required: true },
+        productId: { type: Schema.Types.Mixed, required: true },
         productName: { type: String, required: true },
         productImage: { type: String, default: '' },
         productSlug: { type: String, default: '' },

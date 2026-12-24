@@ -9,10 +9,17 @@ export interface CreateRazorpayOrderParams {
 }
 
 export const getRazorpayInstance = (): Razorpay | null => {
-  const keyId = process.env.RAZORPAY_KEY_ID;
-  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  const keyId = (process.env.RAZORPAY_KEY_ID || '').trim();
+  const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
 
-  if (!keyId || !keySecret || keyId === 'rzp_live_xxxxxxxx') {
+  if (
+    !keyId ||
+    !keySecret ||
+    keyId.includes('placeholder') ||
+    keySecret.includes('placeholder') ||
+    keyId === 'rzp_live_xxxxxxxx' ||
+    keySecret.startsWith('xxxx')
+  ) {
     return null;
   }
 
@@ -53,11 +60,10 @@ export const verifyRazorpayPaymentSignature = (
   razorpayPaymentId: string,
   razorpaySignature: string
 ): boolean => {
-  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
 
-  if (!keySecret || keySecret === 'xxxxxxxxxxxxxxxxxxxx') {
-    // If mock mode, accept mock signatures starting with mock_
-    return razorpaySignature.startsWith('mock_sig_') || true;
+  if (!keySecret || keySecret.includes('placeholder') || keySecret.startsWith('xxxx')) {
+    return true;
   }
 
   const generatedSignature = crypto
