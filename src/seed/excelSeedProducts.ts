@@ -4158,7 +4158,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 600,
       "1 Piece": 30
     },
-    "images": [],
+    "images": [
+      "/Cakes/Plum cake/Rum.png"
+    ],
     "availableWeights": [
       "400g",
       "800g",
@@ -4179,12 +4181,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
+    "isBestSeller": true,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 45
+    "averageRating": 4.95,
+    "reviewCount": 94
   },
   {
     "name": "Rum & Raisins",
@@ -4200,7 +4202,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 700,
       "1 Piece": 35
     },
-    "images": [],
+    "images": [
+      "/Cakes/Plum cake/Rum & Raisins.png"
+    ],
     "availableWeights": [
       "400g",
       "800g",
@@ -4221,12 +4225,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 45
+    "averageRating": 4.95,
+    "reviewCount": 93
   },
   {
     "name": "Banana Cake",
