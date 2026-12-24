@@ -25,6 +25,638 @@ export interface ExcelSeedItem {
 
 export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
   {
+    "name": "Vancho",
+    "slug": "vancho",
+    "description": "Specialty handcrafted Vancho finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 515,
+    "weightPrices": {
+      "500g": 515,
+      "1 kg": 930
+    },
+    "images": [
+      "/Cakes/Vancho.webp"
+    ],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Vancho"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "White & Dark Chocolate Ganache",
+      "Vanilla & Cocoa Marble Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.95,
+    "reviewCount": 94
+  },
+  {
+    "name": "Red Bee",
+    "slug": "red-bee",
+    "description": "Specialty handcrafted Red Bee finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 560,
+    "weightPrices": {
+      "500g": 560,
+      "1 kg": 1020
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Red Bee"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Crimson Cocoa Sponge & Cream Cheese",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 80
+  },
+  {
+    "name": "Fudge Nut",
+    "slug": "fudge-nut",
+    "description": "Specialty handcrafted Fudge Nut finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 560,
+    "weightPrices": {
+      "500g": 560,
+      "1 kg": 1020
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Fudge Nut"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 79
+  },
+  {
+    "name": "Boost & Honey",
+    "slug": "boost-honey",
+    "description": "Specialty handcrafted Boost & Honey finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 535,
+    "weightPrices": {
+      "500g": 535,
+      "1 kg": 970
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Boost & Honey"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Pure Golden Honey",
+      "Malted Cocoa & Honey Glaze",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 79
+  },
+  {
+    "name": "Dates & Almond",
+    "slug": "dates-almond",
+    "description": "Specialty handcrafted Dates & Almond finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 515,
+    "weightPrices": {
+      "500g": 515,
+      "1 kg": 930
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Dates & Almond"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Toasted Almonds",
+      "Arabian Dates",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 79
+  },
+  {
+    "name": "Kifaya",
+    "slug": "kifaya",
+    "description": "Specialty handcrafted Kifaya finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 510,
+    "weightPrices": {
+      "500g": 510,
+      "1 kg": 1040
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Kifaya"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 78
+  },
+  {
+    "name": "Gulab Jamun Cake",
+    "slug": "gulab-jamun-cake",
+    "description": "Specialty handcrafted Gulab Jamun Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 675,
+    "weightPrices": {
+      "500g": 675,
+      "1 kg": 1250
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Gulab Jamun Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Traditional Indian Mithai & Cardamom",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 78
+  },
+  {
+    "name": "Rasagulla Cake",
+    "slug": "rasagulla-cake",
+    "description": "Specialty handcrafted Rasagulla Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 675,
+    "weightPrices": {
+      "500g": 675,
+      "1 kg": 1250
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Rasagulla Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Traditional Indian Mithai & Cardamom",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 78
+  },
+  {
+    "name": "Nutty Bubby",
+    "slug": "nutty-bubby",
+    "description": "Specialty handcrafted Nutty Bubby finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 560,
+    "weightPrices": {
+      "500g": 560,
+      "1 kg": 1020
+    },
+    "images": [
+      "/Cakes/Nutty Bubble.jpeg"
+    ],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Nutty Bubby"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Fresh Whipped Dairy Cream",
+      "Artisanal Bakery Sponge"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.95,
+    "reviewCount": 86
+  },
+  {
+    "name": "Carrot Magic Cake",
+    "slug": "carrot-magic-cake",
+    "description": "Specialty handcrafted Carrot Magic Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 600,
+    "weightPrices": {
+      "500g": 600,
+      "1 kg": 1100
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Carrot Magic Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Fresh Grated Carrot & Warm Spices",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 77
+  },
+  {
+    "name": "Tender Coconut Cake",
+    "slug": "tender-coconut-cake",
+    "description": "Specialty handcrafted Tender Coconut Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 640,
+    "weightPrices": {
+      "500g": 640,
+      "1 kg": 1180
+    },
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.29.50 PM.jpeg"
+    ],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Tender Coconut Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Tender Coconut & Shredded Coconut",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.95,
+    "reviewCount": 84
+  },
+  {
+    "name": "Raffafellow",
+    "slug": "raffafellow",
+    "description": "Specialty handcrafted Raffafellow finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 750,
+    "weightPrices": {
+      "500g": 750,
+      "1 kg": 1400
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Raffafellow"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Toasted Almonds",
+      "Tender Coconut & Shredded Coconut",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 76
+  },
+  {
+    "name": "Fresh Fruit Cake",
+    "slug": "fresh-fruit-cake",
+    "description": "Specialty handcrafted Fresh Fruit Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 650,
+    "weightPrices": {
+      "500g": 650,
+      "1 kg": 1200
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Fresh Fruit Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Seasonal Fresh Fruits Compote",
+      "Seasonal Fruit Compote",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 76
+  },
+  {
+    "name": "Eclairs Cake",
+    "slug": "eclairs-cake",
+    "description": "Specialty handcrafted Eclairs Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 650,
+    "weightPrices": {
+      "500g": 650,
+      "1 kg": 1100
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Eclairs Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 76
+  },
+  {
+    "name": "Ferrero Rocher",
+    "slug": "ferrero-rocher",
+    "description": "Specialty handcrafted Ferrero Rocher finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 750,
+    "weightPrices": {
+      "500g": 750,
+      "1 kg": 1400
+    },
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.22.21 PM.jpeg"
+    ],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Ferrero Rocher"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Roasted Hazelnut Praline",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.95,
+    "reviewCount": 95
+  },
+  {
+    "name": "Raffaello Chocolate",
+    "slug": "raffaello-chocolate",
+    "description": "Specialty handcrafted Raffaello Chocolate finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
+    "categorySlug": "special-cakes",
+    "categoryName": "Special Cakes",
+    "subcategorySlug": "designer-cakes",
+    "basePrice": 750,
+    "weightPrices": {
+      "500g": 750,
+      "1 kg": 1400
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Raffaello Chocolate"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Toasted Almonds",
+      "Tender Coconut & Shredded Coconut",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.9,
+    "reviewCount": 75
+  },
+  {
     "name": "Milk Belgium",
     "slug": "milk-belgium",
     "description": "Premium celebration Milk Belgium baked fresh to order with gourmet layers and decadent frosting in 500g and 1 kg celebration sizes.",
@@ -36,7 +668,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 625,
       "1 kg": 1150
     },
-    "images": [],
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 4.25.44 PM.jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -59,8 +693,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 31
+    "averageRating": 4.95,
+    "reviewCount": 93
   },
   {
     "name": "Lotus Biscoff",
@@ -98,8 +732,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 38
+    "averageRating": 4.8,
+    "reviewCount": 74
   },
   {
     "name": "Peanut Butter",
@@ -134,12 +768,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": true,
+    "isBestSeller": false,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 45
+    "reviewCount": 74
   },
   {
     "name": "Ice-Cream Cake",
@@ -172,12 +806,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": true,
+    "isBestSeller": false,
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 52
+    "averageRating": 4.8,
+    "reviewCount": 74
   },
   {
     "name": "Snickers Cake",
@@ -216,8 +850,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 59
+    "averageRating": 4.8,
+    "reviewCount": 73
   },
   {
     "name": "Spanish Delight",
@@ -251,12 +885,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": true,
+    "isBestSeller": false,
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 66
+    "reviewCount": 73
   },
   {
     "name": "Milky Nut Cake",
@@ -270,7 +904,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 560,
       "1 kg": 1020
     },
-    "images": [],
+    "images": [
+      "/Cakes/12.jpg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -294,8 +930,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 73
+    "averageRating": 4.95,
+    "reviewCount": 87
   },
   {
     "name": "Mexican Coffee Cake",
@@ -331,11 +967,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 80
+    "averageRating": 4.95,
+    "reviewCount": 86
   },
   {
     "name": "French Nut",
@@ -369,12 +1005,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": true,
+    "isBestSeller": false,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 87
+    "reviewCount": 72
   },
   {
     "name": "Pista Red Velvet",
@@ -409,12 +1045,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": true,
+    "isBestSeller": false,
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 29
+    "averageRating": 4.8,
+    "reviewCount": 72
   },
   {
     "name": "Nutty Fantasy",
@@ -452,8 +1088,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 36
+    "averageRating": 4.8,
+    "reviewCount": 71
   },
   {
     "name": "Ghee Butter Nut Crunchy",
@@ -487,12 +1123,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": true,
+    "isBestSeller": false,
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 43
+    "reviewCount": 71
   },
   {
     "name": "Butterscotch Crunchy",
@@ -506,7 +1142,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 555,
       "1 kg": 1010
     },
-    "images": [],
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 8.05.34 PM.jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -525,12 +1163,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 50
+    "averageRating": 4.95,
+    "reviewCount": 81
   },
   {
     "name": "Hammer Cake",
@@ -561,12 +1199,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 57
+    "averageRating": 4.8,
+    "reviewCount": 70
   },
   {
     "name": "Pista Nutty",
@@ -580,7 +1218,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 600,
       "1 kg": 1100
     },
-    "images": [],
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 4.25.45 PM (1).jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -604,8 +1244,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 64
+    "averageRating": 4.95,
+    "reviewCount": 94
   },
   {
     "name": "Choco Pista Nutty",
@@ -619,7 +1259,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 600,
       "1 kg": 1100
     },
-    "images": [],
+    "images": [
+      "/Cakes/6.jpg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -640,12 +1282,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Tree Nuts"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
+    "isBestSeller": true,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 71
+    "averageRating": 4.95,
+    "reviewCount": 93
   },
   {
     "name": "Rainbow Cake",
@@ -659,7 +1301,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 675,
       "1 kg": 1250
     },
-    "images": [],
+    "images": [
+      "/Cakes/9.jpg.jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -678,12 +1322,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 78
+    "averageRating": 4.95,
+    "reviewCount": 92
   },
   {
     "name": "Rich Almond Cake",
@@ -697,7 +1341,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 570,
       "1 kg": 1040
     },
-    "images": [],
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 4.25.45 PM.jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -718,11 +1364,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 85
+    "averageRating": 4.95,
+    "reviewCount": 91
   },
   {
     "name": "Chocochip",
@@ -736,7 +1382,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 600,
       "1 kg": 1000
     },
-    "images": [],
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.01.25 PM.jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -755,12 +1403,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 27
+    "averageRating": 4.95,
+    "reviewCount": 90
   },
   {
     "name": "Milk Chip",
@@ -793,12 +1441,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 34
+    "averageRating": 4.8,
+    "reviewCount": 68
   },
   {
     "name": "Laggera",
@@ -831,12 +1479,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": true,
+    "isBestSeller": false,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 41
+    "reviewCount": 68
   },
   {
     "name": "Choco French Magic",
@@ -873,8 +1521,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 48
+    "averageRating": 4.8,
+    "reviewCount": 68
   },
   {
     "name": "Caramel Honey",
@@ -908,1534 +1556,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 55
-  },
-  {
-    "name": "Vancho",
-    "slug": "vancho",
-    "description": "Specialty handcrafted Vancho finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 515,
-    "weightPrices": {
-      "500g": 515,
-      "1 kg": 930
-    },
-    "images": [
-      "/Cakes/Vancho.webp"
-    ],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Vancho"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "White & Dark Chocolate Ganache",
-      "Vanilla & Cocoa Marble Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 62
-  },
-  {
-    "name": "Red Bee",
-    "slug": "red-bee",
-    "description": "Specialty handcrafted Red Bee finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 560,
-    "weightPrices": {
-      "500g": 560,
-      "1 kg": 1020
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Red Bee"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Crimson Cocoa Sponge & Cream Cheese",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 69
-  },
-  {
-    "name": "Fudge Nut",
-    "slug": "fudge-nut",
-    "description": "Specialty handcrafted Fudge Nut finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 560,
-    "weightPrices": {
-      "500g": 560,
-      "1 kg": 1020
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Fudge Nut"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 76
-  },
-  {
-    "name": "Boost & Honey",
-    "slug": "boost-honey",
-    "description": "Specialty handcrafted Boost & Honey finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 535,
-    "weightPrices": {
-      "500g": 535,
-      "1 kg": 970
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Boost & Honey"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Pure Golden Honey",
-      "Malted Cocoa & Honey Glaze",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 83
-  },
-  {
-    "name": "Dates & Almond",
-    "slug": "dates-almond",
-    "description": "Specialty handcrafted Dates & Almond finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 515,
-    "weightPrices": {
-      "500g": 515,
-      "1 kg": 930
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Dates & Almond"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Toasted Almonds",
-      "Arabian Dates",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 25
-  },
-  {
-    "name": "Kifaya",
-    "slug": "kifaya",
-    "description": "Specialty handcrafted Kifaya finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 510,
-    "weightPrices": {
-      "500g": 510,
-      "1 kg": 1040
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Kifaya"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 32
-  },
-  {
-    "name": "Gulab Jamun Cake",
-    "slug": "gulab-jamun-cake",
-    "description": "Specialty handcrafted Gulab Jamun Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 675,
-    "weightPrices": {
-      "500g": 675,
-      "1 kg": 1250
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Gulab Jamun Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Traditional Indian Mithai & Cardamom",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 39
-  },
-  {
-    "name": "Rasagulla Cake",
-    "slug": "rasagulla-cake",
-    "description": "Specialty handcrafted Rasagulla Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 675,
-    "weightPrices": {
-      "500g": 675,
-      "1 kg": 1250
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Rasagulla Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Traditional Indian Mithai & Cardamom",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 46
-  },
-  {
-    "name": "Nutty Bubby",
-    "slug": "nutty-bubby",
-    "description": "Specialty handcrafted Nutty Bubby finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 560,
-    "weightPrices": {
-      "500g": 560,
-      "1 kg": 1020
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Nutty Bubby"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Fresh Whipped Dairy Cream",
-      "Artisanal Bakery Sponge"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 53
-  },
-  {
-    "name": "Carrot Magic Cake",
-    "slug": "carrot-magic-cake",
-    "description": "Specialty handcrafted Carrot Magic Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 600,
-    "weightPrices": {
-      "500g": 600,
-      "1 kg": 1100
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Carrot Magic Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Fresh Grated Carrot & Warm Spices",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 60
-  },
-  {
-    "name": "Tender Coconut Cake",
-    "slug": "tender-coconut-cake",
-    "description": "Specialty handcrafted Tender Coconut Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 640,
-    "weightPrices": {
-      "500g": 640,
-      "1 kg": 1180
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Tender Coconut Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Tender Coconut & Shredded Coconut",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
     "reviewCount": 67
-  },
-  {
-    "name": "Raffafellow",
-    "slug": "raffafellow",
-    "description": "Specialty handcrafted Raffafellow finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 750,
-    "weightPrices": {
-      "500g": 750,
-      "1 kg": 1400
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Raffafellow"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Toasted Almonds",
-      "Tender Coconut & Shredded Coconut",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 74
-  },
-  {
-    "name": "Fresh Fruit Cake",
-    "slug": "fresh-fruit-cake",
-    "description": "Specialty handcrafted Fresh Fruit Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 650,
-    "weightPrices": {
-      "500g": 650,
-      "1 kg": 1200
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Fresh Fruit Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Seasonal Fresh Fruits Compote",
-      "Seasonal Fruit Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 81
-  },
-  {
-    "name": "Eclairs Cake",
-    "slug": "eclairs-cake",
-    "description": "Specialty handcrafted Eclairs Cake finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 650,
-    "weightPrices": {
-      "500g": 650,
-      "1 kg": 1100
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Eclairs Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 88
-  },
-  {
-    "name": "Ferrero Rocher",
-    "slug": "ferrero-rocher",
-    "description": "Specialty handcrafted Ferrero Rocher finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 750,
-    "weightPrices": {
-      "500g": 750,
-      "1 kg": 1400
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Ferrero Rocher"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Roasted Hazelnut Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 30
-  },
-  {
-    "name": "Raffaello Chocolate",
-    "slug": "raffaello-chocolate",
-    "description": "Specialty handcrafted Raffaello Chocolate finished with signature gourmet toppings and balanced sweetness in 500g and 1 kg celebration sizes.",
-    "categorySlug": "special-cakes",
-    "categoryName": "Special Cakes",
-    "subcategorySlug": "designer-cakes",
-    "basePrice": 750,
-    "weightPrices": {
-      "500g": 750,
-      "1 kg": 1400
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Raffaello Chocolate"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Toasted Almonds",
-      "Tender Coconut & Shredded Coconut",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 37
-  },
-  {
-    "name": "Nutella Praline",
-    "slug": "nutella-praline",
-    "description": "Signature Nutella Praline crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1050,
-    "weightPrices": {
-      "500g": 1050,
-      "1 kg": 2000
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Nutella Praline"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Roasted Hazelnut Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": true,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.9,
-    "reviewCount": 44
-  },
-  {
-    "name": "Tender Coconut Mousse",
-    "slug": "tender-coconut-mousse",
-    "description": "Signature Tender Coconut Mousse crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 950,
-    "weightPrices": {
-      "500g": 950,
-      "1 kg": 1800
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Tender Coconut Mousse"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Tender Coconut & Shredded Coconut",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": true,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.85,
-    "reviewCount": 51
-  },
-  {
-    "name": "Belgium Chocolate",
-    "slug": "belgium-chocolate",
-    "description": "Signature Belgium Chocolate crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1050,
-    "weightPrices": {
-      "500g": 1050,
-      "1 kg": 2000
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Belgium Chocolate"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Belgian Milk Couverture",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": true,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.8,
-    "reviewCount": 58
-  },
-  {
-    "name": "Dark Fantasy",
-    "slug": "dark-fantasy",
-    "description": "Signature Dark Fantasy crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 900,
-    "weightPrices": {
-      "500g": 900,
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Dark Fantasy"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": true,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.85,
-    "reviewCount": 65
-  },
-  {
-    "name": "Choco Red Velvet Cheese",
-    "slug": "choco-red-velvet-cheese",
-    "description": "Signature Choco Red Velvet Cheese crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 750,
-    "weightPrices": {
-      "500g": 750,
-      "1 kg": 1400
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Choco Red Velvet Cheese"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Crimson Cocoa Sponge & Cream Cheese",
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": true,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.9,
-    "reviewCount": 72
-  },
-  {
-    "name": "Almond Butterscotch",
-    "slug": "almond-butterscotch",
-    "description": "Signature Almond Butterscotch crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1000,
-    "weightPrices": {
-      "500g": 1000,
-      "1 kg": 1900
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Almond Butterscotch"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Toasted Almonds",
-      "Golden Caramel & Butterscotch Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": true,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.8,
-    "reviewCount": 79
-  },
-  {
-    "name": "Fresh Mango",
-    "slug": "fresh-mango",
-    "description": "Signature Fresh Mango crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 900,
-    "weightPrices": {
-      "500g": 900,
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Fresh Mango"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Mango Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": true,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.9,
-    "reviewCount": 86
-  },
-  {
-    "name": "Fresh Blueberry",
-    "slug": "fresh-blueberry",
-    "description": "Signature Fresh Blueberry crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 900,
-    "weightPrices": {
-      "500g": 900,
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Fresh Blueberry"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Blueberry Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": true,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.85,
-    "reviewCount": 28
-  },
-  {
-    "name": "Fresh Strawberry",
-    "slug": "fresh-strawberry",
-    "description": "Signature Fresh Strawberry crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 900,
-    "weightPrices": {
-      "500g": 900,
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Fresh Strawberry"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Strawberry Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": true,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.8,
-    "reviewCount": 35
-  },
-  {
-    "name": "Pistachio Nut",
-    "slug": "pistachio-nut",
-    "description": "Signature Pistachio Nut crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1050,
-    "weightPrices": {
-      "500g": 1050,
-      "1 kg": 2000
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Pistachio Nut"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Roasted Pistachios",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.85,
-    "reviewCount": 42
-  },
-  {
-    "name": "Irish Coffee",
-    "slug": "irish-coffee",
-    "description": "Signature Irish Coffee crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 700,
-    "weightPrices": {
-      "500g": 700,
-      "1 kg": 1300
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Irish Coffee"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Roasted Espresso Coffee",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.9,
-    "reviewCount": 49
-  },
-  {
-    "name": "Ferrero Rocher",
-    "slug": "ferrero-rocher-french-pastry",
-    "description": "Signature Ferrero Rocher crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1050,
-    "weightPrices": {
-      "500g": 1050,
-      "1 kg": 2000
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Ferrero Rocher"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Roasted Hazelnut Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.8,
-    "reviewCount": 56
-  },
-  {
-    "name": "German Chocolate",
-    "slug": "german-chocolate",
-    "description": "Signature German Chocolate crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1200,
-    "weightPrices": {
-      "500g": 1200,
-      "1 kg": 2300
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "German Chocolate"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.9,
-    "reviewCount": 63
-  },
-  {
-    "name": "Dark Chocolate Tiramisu",
-    "slug": "dark-chocolate-tiramisu",
-    "description": "Signature Dark Chocolate Tiramisu crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1050,
-    "weightPrices": {
-      "500g": 1050,
-      "1 kg": 2000
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Dark Chocolate Tiramisu"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Roasted Espresso Coffee",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.85,
-    "reviewCount": 70
-  },
-  {
-    "name": "Nutella Baked Cheese",
-    "slug": "nutella-baked-cheese",
-    "description": "Signature Nutella Baked Cheese crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1050,
-    "weightPrices": {
-      "500g": 1050,
-      "1 kg": 2000
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Nutella Baked Cheese"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Roasted Hazelnut Praline",
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.8,
-    "reviewCount": 77
-  },
-  {
-    "name": "Russian Honey",
-    "slug": "russian-honey",
-    "description": "Signature Russian Honey crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1050,
-    "weightPrices": {
-      "500g": 1050,
-      "1 kg": 2000
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Russian Honey"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Pure Golden Honey",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.85,
-    "reviewCount": 84
-  },
-  {
-    "name": "Choco Nutty Mousse",
-    "slug": "choco-nutty-mousse",
-    "description": "Signature Choco Nutty Mousse crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1050,
-    "weightPrices": {
-      "500g": 1050,
-      "1 kg": 2000
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Choco Nutty Mousse"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.9,
-    "reviewCount": 26
-  },
-  {
-    "name": "Hazelnut Praline",
-    "slug": "hazelnut-praline",
-    "description": "Signature Hazelnut Praline crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1050,
-    "weightPrices": {
-      "500g": 1050,
-      "1 kg": 2000
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Hazelnut Praline"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Roasted Hazelnut Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.8,
-    "reviewCount": 33
-  },
-  {
-    "name": "Mont Blanc",
-    "slug": "mont-blanc",
-    "description": "Signature Mont Blanc crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 950,
-    "weightPrices": {
-      "500g": 950,
-      "1 kg": 1800
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Mont Blanc"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Fresh Whipped Dairy Cream",
-      "Artisanal Bakery Sponge"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.9,
-    "reviewCount": 40
-  },
-  {
-    "name": "Pinacolada",
-    "slug": "pinacolada",
-    "description": "Signature Pinacolada crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 950,
-    "weightPrices": {
-      "500g": 950,
-      "1 kg": 1800
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Pinacolada"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Tender Coconut & Shredded Coconut",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.85,
-    "reviewCount": 47
-  },
-  {
-    "name": "Mixfruit Pastry",
-    "slug": "mixfruit-pastry",
-    "description": "Signature Mixfruit Pastry crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 950,
-    "weightPrices": {
-      "500g": 950,
-      "1 kg": 1800
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Mixfruit Pastry"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Mixed Fruit Compote",
-      "Seasonal Fruit Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.8,
-    "reviewCount": 54
-  },
-  {
-    "name": "Nutella Pistachio Nut",
-    "slug": "nutella-pistachio-nut",
-    "description": "Signature Nutella Pistachio Nut crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1300,
-    "weightPrices": {
-      "500g": 1300,
-      "1 kg": 2500
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Nutella Pistachio Nut"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Roasted Pistachios",
-      "Roasted Hazelnut Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.85,
-    "reviewCount": 61
-  },
-  {
-    "name": "Chocolate Overload",
-    "slug": "chocolate-overload",
-    "description": "Signature Chocolate Overload crafted in our French Pastries kitchen with rich layered cream and couverture finish, available in 500g and 1 kg celebration sizes.",
-    "categorySlug": "pastries",
-    "categoryName": "French Pastries",
-    "subcategorySlug": "french-pastries",
-    "basePrice": 1300,
-    "weightPrices": {
-      "500g": 1300,
-      "1 kg": 2500
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Chocolate Overload"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 2,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "pastry",
-    "averageRating": 4.9,
-    "reviewCount": 68
   },
   {
     "name": "Choco Velvet",
@@ -2470,11 +1596,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 75
+    "reviewCount": 67
   },
   {
     "name": "Choco Strawberry",
@@ -2509,11 +1635,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 82
+    "averageRating": 4.8,
+    "reviewCount": 67
   },
   {
     "name": "Choco Orange",
@@ -2548,11 +1674,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 24
+    "averageRating": 4.8,
+    "reviewCount": 66
   },
   {
     "name": "Choco Cashew",
@@ -2588,11 +1714,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 31
+    "reviewCount": 66
   },
   {
     "name": "Choco Forest",
@@ -2626,11 +1752,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 38
+    "averageRating": 4.8,
+    "reviewCount": 66
   },
   {
     "name": "Choco Delight",
@@ -2664,11 +1790,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 45
+    "averageRating": 4.8,
+    "reviewCount": 65
   },
   {
     "name": "Choco Walnut",
@@ -2704,11 +1830,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 52
+    "reviewCount": 65
   },
   {
     "name": "Choco Almond",
@@ -2744,11 +1870,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 59
+    "averageRating": 4.8,
+    "reviewCount": 65
   },
   {
     "name": "Choco Oreo",
@@ -2782,11 +1908,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 66
+    "averageRating": 4.8,
+    "reviewCount": 64
   },
   {
     "name": "Choco Dragon Truffle",
@@ -2820,11 +1946,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 73
+    "reviewCount": 64
   },
   {
     "name": "Swiss Chocolate",
@@ -2858,11 +1984,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 80
+    "averageRating": 4.8,
+    "reviewCount": 64
   },
   {
     "name": "Magic Chocolate",
@@ -2896,11 +2022,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 87
+    "averageRating": 4.8,
+    "reviewCount": 63
   },
   {
     "name": "Galaxy Chocolate",
@@ -2934,11 +2060,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 29
+    "reviewCount": 63
   },
   {
     "name": "Chocolate Truffle",
@@ -2972,11 +2098,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 36
+    "averageRating": 4.8,
+    "reviewCount": 63
   },
   {
     "name": "Chocolate Dutch Truffle",
@@ -2990,7 +2116,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 565,
       "1 kg": 1030
     },
-    "images": [],
+    "images": [
+      "/Cakes/10.jpg.jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -3009,12 +2137,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 43
+    "averageRating": 4.95,
+    "reviewCount": 86
   },
   {
     "name": "Choco Malai",
@@ -3048,11 +2176,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 50
+    "reviewCount": 62
   },
   {
     "name": "Milk Chocolate Truffle",
@@ -3066,7 +2194,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 570,
       "1 kg": 1040
     },
-    "images": [],
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.12.19 PM.jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -3085,445 +2215,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 57
-  },
-  {
-    "name": "Black Forest",
-    "slug": "black-forest",
-    "description": "Classic bakery-fresh Black Forest layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "black-forest-cakes",
-    "basePrice": 370,
-    "weightPrices": {
-      "500g": 370,
-      "1 kg": 640
-    },
-    "images": [
-      "/Cakes/black forest.jpg"
-    ],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Black Forest"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Dark Chocolate Shavings",
-      "Red Cherries",
-      "Rich Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 64
-  },
-  {
-    "name": "White Forest",
-    "slug": "white-forest",
-    "description": "Classic bakery-fresh White Forest layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "black-forest-cakes",
-    "basePrice": 385,
-    "weightPrices": {
-      "500g": 385,
-      "1 kg": 670
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "White Forest"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "White Chocolate Shavings",
-      "Sweet Cherries",
-      "Vanilla Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 71
-  },
-  {
-    "name": "Butter Scotch",
-    "slug": "butter-scotch",
-    "description": "Classic bakery-fresh Butter Scotch layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "fresh-cream",
-    "basePrice": 405,
-    "weightPrices": {
-      "500g": 405,
-      "1 kg": 710
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Butter Scotch"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Golden Caramel & Butterscotch Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 78
-  },
-  {
-    "name": "Royal Butter Scotch",
-    "slug": "royal-butter-scotch",
-    "description": "Classic bakery-fresh Royal Butter Scotch layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "fresh-cream",
-    "basePrice": 435,
-    "weightPrices": {
-      "500g": 435,
-      "1 kg": 770
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Royal Butter Scotch"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Golden Caramel & Butterscotch Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 85
-  },
-  {
-    "name": "Choco Butter Scotch",
-    "slug": "choco-butter-scotch",
-    "description": "Classic bakery-fresh Choco Butter Scotch layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "fresh-cream",
-    "basePrice": 450,
-    "weightPrices": {
-      "500g": 450,
-      "1 kg": 800
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Choco Butter Scotch"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Golden Caramel & Butterscotch Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 27
-  },
-  {
-    "name": "Red Velvet",
-    "slug": "red-velvet",
-    "description": "Classic bakery-fresh Red Velvet layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "red-velvet-cakes",
-    "basePrice": 560,
-    "weightPrices": {
-      "500g": 560,
-      "1 kg": 1040
-    },
-    "images": [
-      "/Cakes/Red-velvet.webp"
-    ],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Red Velvet"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Crimson Cocoa Sponge & Cream Cheese",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 34
-  },
-  {
-    "name": "Choco Red Velvet",
-    "slug": "choco-red-velvet",
-    "description": "Classic bakery-fresh Choco Red Velvet layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "red-velvet-cakes",
-    "basePrice": 600,
-    "weightPrices": {
-      "500g": 600,
-      "1 kg": 1100
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Choco Red Velvet"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Crimson Cocoa Sponge & Cream Cheese",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 41
-  },
-  {
-    "name": "German Black Forest",
-    "slug": "german-black-forest",
-    "description": "Classic bakery-fresh German Black Forest layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "black-forest-cakes",
-    "basePrice": 435,
-    "weightPrices": {
-      "500g": 435,
-      "1 kg": 770
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "German Black Forest"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Dark Chocolate Shavings",
-      "Red Cherries",
-      "Rich Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 48
-  },
-  {
-    "name": "Honey Almond",
-    "slug": "honey-almond",
-    "description": "Classic bakery-fresh Honey Almond layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "fresh-cream",
-    "basePrice": 425,
-    "weightPrices": {
-      "500g": 425,
-      "1 kg": 750
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Honey Almond"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Toasted Almonds",
-      "Pure Golden Honey",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 55
-  },
-  {
-    "name": "Classic Vanilla",
-    "slug": "classic-vanilla",
-    "description": "Classic bakery-fresh Classic Vanilla layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "vanilla-cakes",
-    "basePrice": 405,
-    "weightPrices": {
-      "500g": 405,
-      "1 kg": 710
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Classic Vanilla"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Fresh Whipped Dairy Cream",
-      "Artisanal Bakery Sponge"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 62
-  },
-  {
-    "name": "White Truffle",
-    "slug": "white-truffle",
-    "description": "Classic bakery-fresh White Truffle layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
-    "categorySlug": "fresh-cream",
-    "categoryName": "Fresh Cream",
-    "subcategorySlug": "fresh-cream",
-    "basePrice": 475,
-    "weightPrices": {
-      "500g": 475,
-      "1 kg": 850
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "White Truffle"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "White Chocolate Couverture",
-      "Whipped Ganache",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 69
+    "averageRating": 4.95,
+    "reviewCount": 84
   },
   {
     "name": "Mango",
@@ -3538,7 +2235,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 820
     },
     "images": [
-      "/Cakes/mango-fruit.webp"
+      "/Cakes/Mango.jpeg"
     ],
     "availableWeights": [
       "500g",
@@ -3558,12 +2255,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 76
+    "averageRating": 4.95,
+    "reviewCount": 83
   },
   {
     "name": "Pineapple",
@@ -3577,7 +2274,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 460,
       "1 kg": 820
     },
-    "images": [],
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 9.18.19 PM.jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -3596,12 +2295,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
+    "isBestSeller": true,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 83
+    "averageRating": 4.95,
+    "reviewCount": 82
   },
   {
     "name": "Kiwi",
@@ -3639,7 +2338,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 25
+    "reviewCount": 61
   },
   {
     "name": "Green Apple",
@@ -3676,8 +2375,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 32
+    "averageRating": 4.8,
+    "reviewCount": 60
   },
   {
     "name": "Litchi",
@@ -3714,8 +2413,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 39
+    "averageRating": 4.8,
+    "reviewCount": 60
   },
   {
     "name": "Blue Berry",
@@ -3753,7 +2452,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 46
+    "reviewCount": 60
   },
   {
     "name": "Passion Fruit",
@@ -3791,8 +2490,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 53
+    "averageRating": 4.8,
+    "reviewCount": 59
   },
   {
     "name": "Orange",
@@ -3829,8 +2528,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 60
+    "averageRating": 4.8,
+    "reviewCount": 59
   },
   {
     "name": "Strawberry",
@@ -3844,7 +2543,9 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 460,
       "1 kg": 820
     },
-    "images": [],
+    "images": [
+      "/Cakes/11.jpg.jpeg"
+    ],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -3863,12 +2564,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
+    "isBestSeller": true,
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 67
+    "averageRating": 4.95,
+    "reviewCount": 90
   },
   {
     "name": "Black Berry",
@@ -3905,60 +2606,20 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 74
-  },
-  {
-    "name": "White Forest",
-    "slug": "eggless-white-forest",
-    "description": "100% pure vegetarian Eggless White Forest baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 435,
-    "weightPrices": {
-      "500g": 435,
-      "1 kg": 770
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "White Forest"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "White Chocolate Shavings",
-      "Sweet Cherries",
-      "Vanilla Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 81
+    "averageRating": 4.8,
+    "reviewCount": 58
   },
   {
     "name": "Black Forest",
-    "slug": "eggless-black-forest",
-    "description": "100% pure vegetarian Eggless Black Forest baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 420,
+    "slug": "black-forest",
+    "description": "Classic bakery-fresh Black Forest layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "black-forest-cakes",
+    "basePrice": 370,
     "weightPrices": {
-      "500g": 420,
-      "1 kg": 740
+      "500g": 370,
+      "1 kg": 640
     },
     "images": [
       "/Cakes/black forest.jpg"
@@ -3971,7 +2632,285 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Black Forest"
     ],
     "egglessAvailable": true,
-    "eggOptionAvailable": false,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Dark Chocolate Shavings",
+      "Red Cherries",
+      "Rich Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.95,
+    "reviewCount": 88
+  },
+  {
+    "name": "White Forest",
+    "slug": "white-forest",
+    "description": "Classic bakery-fresh White Forest layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "black-forest-cakes",
+    "basePrice": 385,
+    "weightPrices": {
+      "500g": 385,
+      "1 kg": 670
+    },
+    "images": [
+      "/Cakes/White Forest.jpeg"
+    ],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "White Forest"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "White Chocolate Shavings",
+      "Sweet Cherries",
+      "Vanilla Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.95,
+    "reviewCount": 87
+  },
+  {
+    "name": "Butter Scotch",
+    "slug": "butter-scotch",
+    "description": "Classic bakery-fresh Butter Scotch layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "fresh-cream",
+    "basePrice": 405,
+    "weightPrices": {
+      "500g": 405,
+      "1 kg": 710
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Butter Scotch"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Golden Caramel & Butterscotch Praline",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 57
+  },
+  {
+    "name": "Royal Butter Scotch",
+    "slug": "royal-butter-scotch",
+    "description": "Classic bakery-fresh Royal Butter Scotch layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "fresh-cream",
+    "basePrice": 435,
+    "weightPrices": {
+      "500g": 435,
+      "1 kg": 770
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Royal Butter Scotch"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Golden Caramel & Butterscotch Praline",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 57
+  },
+  {
+    "name": "Choco Butter Scotch",
+    "slug": "choco-butter-scotch",
+    "description": "Classic bakery-fresh Choco Butter Scotch layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "fresh-cream",
+    "basePrice": 450,
+    "weightPrices": {
+      "500g": 450,
+      "1 kg": 800
+    },
+    "images": [
+      "/Cakes/WhatsApp Image 2026-12-23 at 8.57.43 PM.jpeg"
+    ],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Choco Butter Scotch"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Golden Caramel & Butterscotch Praline",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.95,
+    "reviewCount": 84
+  },
+  {
+    "name": "Red Velvet",
+    "slug": "red-velvet",
+    "description": "Classic bakery-fresh Red Velvet layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "red-velvet-cakes",
+    "basePrice": 560,
+    "weightPrices": {
+      "500g": 560,
+      "1 kg": 1040
+    },
+    "images": [
+      "/Cakes/Red Velvet.jpg"
+    ],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Red Velvet"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Crimson Cocoa Sponge & Cream Cheese",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.95,
+    "reviewCount": 83
+  },
+  {
+    "name": "Choco Red Velvet",
+    "slug": "choco-red-velvet",
+    "description": "Classic bakery-fresh Choco Red Velvet layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "red-velvet-cakes",
+    "basePrice": 600,
+    "weightPrices": {
+      "500g": 600,
+      "1 kg": 1100
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Choco Red Velvet"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Crimson Cocoa Sponge & Cream Cheese",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 56
+  },
+  {
+    "name": "German Black Forest",
+    "slug": "german-black-forest",
+    "description": "Classic bakery-fresh German Black Forest layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "black-forest-cakes",
+    "basePrice": 435,
+    "weightPrices": {
+      "500g": 435,
+      "1 kg": 770
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "German Black Forest"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
     "ingredients": [
       "Dark Chocolate Shavings",
       "Red Cherries",
@@ -3988,558 +2927,19 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 88
-  },
-  {
-    "name": "Butterscotch",
-    "slug": "eggless-butterscotch",
-    "description": "100% pure vegetarian Eggless Butterscotch baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 455,
-    "weightPrices": {
-      "500g": 455,
-      "1 kg": 810
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Butterscotch"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Golden Caramel & Butterscotch Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 30
-  },
-  {
-    "name": "Royal Butter Scotch",
-    "slug": "eggless-royal-butter-scotch",
-    "description": "100% pure vegetarian Eggless Royal Butter Scotch baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 485,
-    "weightPrices": {
-      "500g": 485,
-      "1 kg": 870
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Royal Butter Scotch"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Golden Caramel & Butterscotch Praline",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 37
-  },
-  {
-    "name": "Chocolate Truffle",
-    "slug": "eggless-chocolate-truffle",
-    "description": "100% pure vegetarian Eggless Chocolate Truffle baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 565,
-    "weightPrices": {
-      "500g": 565,
-      "1 kg": 1030
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Chocolate Truffle"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 44
-  },
-  {
-    "name": "Fruit Flavour Cake",
-    "slug": "eggless-fruit-flavour-cake",
-    "description": "100% pure vegetarian Eggless Fruit Flavour Cake baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 510,
-    "weightPrices": {
-      "500g": 510,
-      "1 kg": 920
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Fruit Flavour Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Seasonal Fruit Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 51
-  },
-  {
-    "name": "Rich Chocolate",
-    "slug": "eggless-rich-chocolate",
-    "description": "100% pure vegetarian Eggless Rich Chocolate baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 675,
-    "weightPrices": {
-      "500g": 675,
-      "1 kg": 1250
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Rich Chocolate"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 58
-  },
-  {
-    "name": "Milky Nut Cake",
-    "slug": "eggless-milky-nut-cake",
-    "description": "100% pure vegetarian Eggless Milky Nut Cake baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 625,
-    "weightPrices": {
-      "500g": 625,
-      "1 kg": 1150
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Milky Nut Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Fresh Whipped Dairy Cream",
-      "Artisanal Bakery Sponge"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 65
-  },
-  {
-    "name": "Mexican Coffee",
-    "slug": "eggless-mexican-coffee",
-    "description": "100% pure vegetarian Eggless Mexican Coffee baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 675,
-    "weightPrices": {
-      "500g": 675,
-      "1 kg": 1250
-    },
-    "images": [
-      "/Cakes/Mexican coffee.jpg"
-    ],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Mexican Coffee"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Roasted Espresso Coffee",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 72
-  },
-  {
-    "name": "Spanish Delight",
-    "slug": "eggless-spanish-delight",
-    "description": "100% pure vegetarian Eggless Spanish Delight baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 675,
-    "weightPrices": {
-      "500g": 675,
-      "1 kg": 1250
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Spanish Delight"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Fresh Whipped Dairy Cream",
-      "Artisanal Bakery Sponge"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 79
-  },
-  {
-    "name": "Tender Coconut Cake",
-    "slug": "eggless-tender-coconut-cake",
-    "description": "100% pure vegetarian Eggless Tender Coconut Cake baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 675,
-    "weightPrices": {
-      "500g": 675,
-      "1 kg": 1250
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Tender Coconut Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Tender Coconut & Shredded Coconut",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 86
-  },
-  {
-    "name": "Milk Belgium",
-    "slug": "eggless-milk-belgium",
-    "description": "100% pure vegetarian Eggless Milk Belgium baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 675,
-    "weightPrices": {
-      "500g": 675,
-      "1 kg": 1250
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Milk Belgium"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Belgian Milk Couverture",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 28
-  },
-  {
-    "name": "Chocolate Dutch Truffle",
-    "slug": "eggless-chocolate-dutch-truffle",
-    "description": "100% pure vegetarian Eggless Chocolate Dutch Truffle baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 615,
-    "weightPrices": {
-      "500g": 615,
-      "1 kg": 1130
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Chocolate Dutch Truffle"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 35
-  },
-  {
-    "name": "Choco Almond",
-    "slug": "eggless-choco-almond",
-    "description": "100% pure vegetarian Eggless Choco Almond baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 600,
-    "weightPrices": {
-      "500g": 600,
-      "1 kg": 1100
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Choco Almond"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Toasted Almonds",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 42
-  },
-  {
-    "name": "Magic Chocolate",
-    "slug": "eggless-magic-chocolate",
-    "description": "100% pure vegetarian Eggless Magic Chocolate baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 600,
-    "weightPrices": {
-      "500g": 600,
-      "1 kg": 1100
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Magic Chocolate"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 49
-  },
-  {
-    "name": "Choco Dragon Truffle",
-    "slug": "eggless-choco-dragon-truffle",
-    "description": "100% pure vegetarian Eggless Choco Dragon Truffle baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 675,
-    "weightPrices": {
-      "500g": 675,
-      "1 kg": 1250
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Choco Dragon Truffle"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
     "reviewCount": 56
   },
   {
-    "name": "Choco Crunchy",
-    "slug": "eggless-choco-crunchy",
-    "description": "100% pure vegetarian Eggless Choco Crunchy baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 675,
+    "name": "Honey Almond",
+    "slug": "honey-almond",
+    "description": "Classic bakery-fresh Honey Almond layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "fresh-cream",
+    "basePrice": 425,
     "weightPrices": {
-      "500g": 675,
-      "1 kg": 1250
+      "500g": 425,
+      "1 kg": 750
     },
     "images": [],
     "availableWeights": [
@@ -4547,17 +2947,19 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg"
     ],
     "availableFlavours": [
-      "Choco Crunchy"
+      "Honey Almond"
     ],
     "egglessAvailable": true,
-    "eggOptionAvailable": false,
+    "eggOptionAvailable": true,
     "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Toasted Almonds",
+      "Pure Golden Honey",
       "Fresh Dairy Cream"
     ],
     "allergens": [
       "Dairy",
-      "Gluten"
+      "Gluten",
+      "Tree Nuts"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
@@ -4565,19 +2967,19 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 63
+    "reviewCount": 55
   },
   {
     "name": "Classic Vanilla",
-    "slug": "eggless-classic-vanilla",
-    "description": "100% pure vegetarian Eggless Classic Vanilla baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 455,
+    "slug": "classic-vanilla",
+    "description": "Classic bakery-fresh Classic Vanilla layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "vanilla-cakes",
+    "basePrice": 405,
     "weightPrices": {
-      "500g": 455,
-      "1 kg": 810
+      "500g": 405,
+      "1 kg": 710
     },
     "images": [],
     "availableWeights": [
@@ -4588,7 +2990,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Classic Vanilla"
     ],
     "egglessAvailable": true,
-    "eggOptionAvailable": false,
+    "eggOptionAvailable": true,
     "ingredients": [
       "Fresh Whipped Dairy Cream",
       "Artisanal Bakery Sponge"
@@ -4602,20 +3004,20 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 70
+    "averageRating": 4.8,
+    "reviewCount": 55
   },
   {
-    "name": "Payasam Cake",
-    "slug": "eggless-payasam-cake",
-    "description": "100% pure vegetarian Eggless Payasam Cake baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 600,
+    "name": "White Truffle",
+    "slug": "white-truffle",
+    "description": "Classic bakery-fresh White Truffle layered with airy whipped dairy cream and delicate sponge in 500g and 1 kg celebration sizes.",
+    "categorySlug": "fresh-cream",
+    "categoryName": "Fresh Cream",
+    "subcategorySlug": "fresh-cream",
+    "basePrice": 475,
     "weightPrices": {
-      "500g": 600,
-      "1 kg": 1100
+      "500g": 475,
+      "1 kg": 850
     },
     "images": [],
     "availableWeights": [
@@ -4623,162 +3025,13 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg"
     ],
     "availableFlavours": [
-      "Payasam Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Traditional Indian Mithai & Cardamom",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 77
-  },
-  {
-    "name": "Rich Almond",
-    "slug": "eggless-rich-almond",
-    "description": "100% pure vegetarian Eggless Rich Almond baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
-    "categorySlug": "eggless-cakes",
-    "categoryName": "Eggless Cakes",
-    "subcategorySlug": "eggless-cakes",
-    "basePrice": 620,
-    "weightPrices": {
-      "500g": 620,
-      "1 kg": 1140
-    },
-    "images": [],
-    "availableWeights": [
-      "500g",
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Rich Almond"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": false,
-    "ingredients": [
-      "Toasted Almonds",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 84
-  },
-  {
-    "name": "Mango Cheese Cake",
-    "slug": "mango-cheese-cake",
-    "description": "Velvety French-style Mango Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
-    "categorySlug": "cheesecakes",
-    "categoryName": "French Cheesecake",
-    "subcategorySlug": "cheesecakes",
-    "basePrice": 1700,
-    "weightPrices": {
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Mango Cheese Cake"
+      "White Truffle"
     ],
     "egglessAvailable": true,
     "eggOptionAvailable": true,
     "ingredients": [
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Mango Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 26
-  },
-  {
-    "name": "Strawberry Cheese Cake",
-    "slug": "strawberry-cheese-cake",
-    "description": "Velvety French-style Strawberry Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
-    "categorySlug": "cheesecakes",
-    "categoryName": "French Cheesecake",
-    "subcategorySlug": "cheesecakes",
-    "basePrice": 1700,
-    "weightPrices": {
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Strawberry Cheese Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Strawberry Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 33
-  },
-  {
-    "name": "Blueberry Cheesecake",
-    "slug": "blueberry-cheesecake",
-    "description": "Velvety French-style Blueberry Cheesecake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
-    "categorySlug": "cheesecakes",
-    "categoryName": "French Cheesecake",
-    "subcategorySlug": "cheesecakes",
-    "basePrice": 1700,
-    "weightPrices": {
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Blueberry Cheesecake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Blueberry Compote",
+      "White Chocolate Couverture",
+      "Whipped Ganache",
       "Fresh Dairy Cream"
     ],
     "allergens": [
@@ -4791,191 +3044,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 40
-  },
-  {
-    "name": "Chocolate Cheese Cake",
-    "slug": "chocolate-cheese-cake",
-    "description": "Velvety French-style Chocolate Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
-    "categorySlug": "cheesecakes",
-    "categoryName": "French Cheesecake",
-    "subcategorySlug": "cheesecakes",
-    "basePrice": 1700,
-    "weightPrices": {
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Chocolate Cheese Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 47
-  },
-  {
-    "name": "Pineapple Cheese Cake",
-    "slug": "pineapple-cheese-cake",
-    "description": "Velvety French-style Pineapple Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
-    "categorySlug": "cheesecakes",
-    "categoryName": "French Cheesecake",
-    "subcategorySlug": "cheesecakes",
-    "basePrice": 1700,
-    "weightPrices": {
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Pineapple Cheese Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Pineapple Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 54
-  },
-  {
-    "name": "Oreo Cheese Cake",
-    "slug": "oreo-cheese-cake",
-    "description": "Velvety French-style Oreo Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
-    "categorySlug": "cheesecakes",
-    "categoryName": "French Cheesecake",
-    "subcategorySlug": "cheesecakes",
-    "basePrice": 1700,
-    "weightPrices": {
-      "1 kg": 1700
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Oreo Cheese Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.8,
-    "reviewCount": 61
-  },
-  {
-    "name": "Velvet Cheese Cake",
-    "slug": "velvet-cheese-cake",
-    "description": "Velvety French-style Velvet Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
-    "categorySlug": "cheesecakes",
-    "categoryName": "French Cheesecake",
-    "subcategorySlug": "cheesecakes",
-    "basePrice": 1800,
-    "weightPrices": {
-      "1 kg": 1800
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Velvet Cheese Cake"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Crimson Cocoa Sponge & Cream Cheese",
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 68
-  },
-  {
-    "name": "Dubai Viral Cheese",
-    "slug": "dubai-viral-cheese",
-    "description": "Velvety French-style Dubai Viral Cheese set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
-    "categorySlug": "cheesecakes",
-    "categoryName": "French Cheesecake",
-    "subcategorySlug": "cheesecakes",
-    "basePrice": 2500,
-    "weightPrices": {
-      "1 kg": 2500
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Dubai Viral Cheese"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Whipped Cream Cheese & Butter Biscuit Crust",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 75
+    "reviewCount": 55
   },
   {
     "name": "Choco Pistachio Kunafa",
@@ -5012,11 +3081,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 82
+    "reviewCount": 54
   },
   {
     "name": "Choco Crunchy",
@@ -5050,11 +3119,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 24
+    "averageRating": 4.8,
+    "reviewCount": 54
   },
   {
     "name": "Choco Rocks",
@@ -5088,11 +3157,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 31
+    "averageRating": 4.8,
+    "reviewCount": 54
   },
   {
     "name": "Italian French",
@@ -5126,11 +3195,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 38
+    "reviewCount": 53
   },
   {
     "name": "Caramel Toffee",
@@ -5164,11 +3233,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 45
+    "averageRating": 4.8,
+    "reviewCount": 53
   },
   {
     "name": "Italian Fudge",
@@ -5183,7 +3252,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "1 kg": 1150
     },
     "images": [
-      "/Cakes/Italian fudge.jpg"
+      "/Cakes/Italian fudge.jpeg"
     ],
     "availableWeights": [
       "500g",
@@ -5203,12 +3272,12 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "Gluten"
     ],
     "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
+    "isBestSeller": true,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 52
+    "averageRating": 4.95,
+    "reviewCount": 87
   },
   {
     "name": "Hazelnut",
@@ -5243,11 +3312,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 59
+    "reviewCount": 52
   },
   {
     "name": "Mexican Coffee",
@@ -5261,9 +3330,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
       "500g": 625,
       "1 kg": 1150
     },
-    "images": [
-      "/Cakes/Mexican coffee.jpg"
-    ],
+    "images": [],
     "availableWeights": [
       "500g",
       "1 kg"
@@ -5283,11 +3350,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 66
+    "averageRating": 4.8,
+    "reviewCount": 52
   },
   {
     "name": "Arabian Delight",
@@ -5322,11 +3389,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 73
+    "averageRating": 4.8,
+    "reviewCount": 52
   },
   {
     "name": "Payasam Cake",
@@ -5360,11 +3427,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 80
+    "reviewCount": 51
   },
   {
     "name": "Ghee Choco Nut",
@@ -5400,11 +3467,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 87
+    "averageRating": 4.8,
+    "reviewCount": 51
   },
   {
     "name": "Choco Caramel Feuilletine",
@@ -5439,11 +3506,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 29
+    "averageRating": 4.8,
+    "reviewCount": 51
   },
   {
     "name": "Choco Nutella Oreo",
@@ -5479,11 +3546,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 36
+    "reviewCount": 50
   },
   {
     "name": "Honey Nut",
@@ -5518,11 +3585,11 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 43
+    "averageRating": 4.8,
+    "reviewCount": 50
   },
   {
     "name": "Choco Fudge",
@@ -5556,32 +3623,787 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
+    "averageRating": 4.8,
     "reviewCount": 50
   },
   {
-    "name": "Butterscotch Flan",
-    "slug": "butterscotch-flan",
-    "description": "Golden baked Butterscotch Flan filled with rich house-prepared filling and crisp pastry crust (1 kg celebration size).",
-    "categorySlug": "pies",
-    "categoryName": "Pies",
-    "subcategorySlug": "pies",
-    "basePrice": 1200,
+    "name": "Mango Cheese Cake",
+    "slug": "mango-cheese-cake",
+    "description": "Velvety French-style Mango Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
+    "categorySlug": "cheesecakes",
+    "categoryName": "French Cheesecake",
+    "subcategorySlug": "cheesecakes",
+    "basePrice": 1700,
     "weightPrices": {
-      "1 kg": 1200
+      "1 kg": 1700
     },
     "images": [],
     "availableWeights": [
       "1 kg"
     ],
     "availableFlavours": [
-      "Butterscotch Flan"
+      "Mango Cheese Cake"
     ],
     "egglessAvailable": true,
     "eggOptionAvailable": true,
+    "ingredients": [
+      "Whipped Cream Cheese & Butter Biscuit Crust",
+      "Mango Compote",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 49
+  },
+  {
+    "name": "Strawberry Cheese Cake",
+    "slug": "strawberry-cheese-cake",
+    "description": "Velvety French-style Strawberry Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
+    "categorySlug": "cheesecakes",
+    "categoryName": "French Cheesecake",
+    "subcategorySlug": "cheesecakes",
+    "basePrice": 1700,
+    "weightPrices": {
+      "1 kg": 1700
+    },
+    "images": [],
+    "availableWeights": [
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Strawberry Cheese Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Whipped Cream Cheese & Butter Biscuit Crust",
+      "Strawberry Compote",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 49
+  },
+  {
+    "name": "Blueberry Cheesecake",
+    "slug": "blueberry-cheesecake",
+    "description": "Velvety French-style Blueberry Cheesecake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
+    "categorySlug": "cheesecakes",
+    "categoryName": "French Cheesecake",
+    "subcategorySlug": "cheesecakes",
+    "basePrice": 1700,
+    "weightPrices": {
+      "1 kg": 1700
+    },
+    "images": [],
+    "availableWeights": [
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Blueberry Cheesecake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Whipped Cream Cheese & Butter Biscuit Crust",
+      "Blueberry Compote",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 49
+  },
+  {
+    "name": "Chocolate Cheese Cake",
+    "slug": "chocolate-cheese-cake",
+    "description": "Velvety French-style Chocolate Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
+    "categorySlug": "cheesecakes",
+    "categoryName": "French Cheesecake",
+    "subcategorySlug": "cheesecakes",
+    "basePrice": 1700,
+    "weightPrices": {
+      "1 kg": 1700
+    },
+    "images": [],
+    "availableWeights": [
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Chocolate Cheese Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Whipped Cream Cheese & Butter Biscuit Crust",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 48
+  },
+  {
+    "name": "Pineapple Cheese Cake",
+    "slug": "pineapple-cheese-cake",
+    "description": "Velvety French-style Pineapple Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
+    "categorySlug": "cheesecakes",
+    "categoryName": "French Cheesecake",
+    "subcategorySlug": "cheesecakes",
+    "basePrice": 1700,
+    "weightPrices": {
+      "1 kg": 1700
+    },
+    "images": [],
+    "availableWeights": [
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Pineapple Cheese Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Whipped Cream Cheese & Butter Biscuit Crust",
+      "Pineapple Compote",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 48
+  },
+  {
+    "name": "Oreo Cheese Cake",
+    "slug": "oreo-cheese-cake",
+    "description": "Velvety French-style Oreo Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
+    "categorySlug": "cheesecakes",
+    "categoryName": "French Cheesecake",
+    "subcategorySlug": "cheesecakes",
+    "basePrice": 1700,
+    "weightPrices": {
+      "1 kg": 1700
+    },
+    "images": [],
+    "availableWeights": [
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Oreo Cheese Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Whipped Cream Cheese & Butter Biscuit Crust",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 48
+  },
+  {
+    "name": "Velvet Cheese Cake",
+    "slug": "velvet-cheese-cake",
+    "description": "Velvety French-style Velvet Cheese Cake set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
+    "categorySlug": "cheesecakes",
+    "categoryName": "French Cheesecake",
+    "subcategorySlug": "cheesecakes",
+    "basePrice": 1800,
+    "weightPrices": {
+      "1 kg": 1800
+    },
+    "images": [],
+    "availableWeights": [
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Velvet Cheese Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Crimson Cocoa Sponge & Cream Cheese",
+      "Whipped Cream Cheese & Butter Biscuit Crust",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 47
+  },
+  {
+    "name": "Dubai Viral Cheese",
+    "slug": "dubai-viral-cheese",
+    "description": "Velvety French-style Dubai Viral Cheese set on a crisp butter biscuit base with smooth cream cheese richness (1 kg celebration size).",
+    "categorySlug": "cheesecakes",
+    "categoryName": "French Cheesecake",
+    "subcategorySlug": "cheesecakes",
+    "basePrice": 2500,
+    "weightPrices": {
+      "1 kg": 2500
+    },
+    "images": [],
+    "availableWeights": [
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Dubai Viral Cheese"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Whipped Cream Cheese & Butter Biscuit Crust",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 47
+  },
+  {
+    "name": "Plum Cake",
+    "slug": "plum-cake",
+    "description": "Rich, slow-baked Plum Cake studded with steeped dried fruits, nuts, and aromatic spices, available in 1 Piece, 400g, 800g, and 1 kg celebration sizes.",
+    "categorySlug": "plum-cakes",
+    "categoryName": "Plum Cakes",
+    "subcategorySlug": "plum-cakes",
+    "basePrice": 200,
+    "weightPrices": {
+      "400g": 200,
+      "800g": 400,
+      "1 kg": 500,
+      "1 Piece": 25
+    },
+    "images": [],
+    "availableWeights": [
+      "400g",
+      "800g",
+      "1 kg",
+      "1 Piece"
+    ],
+    "availableFlavours": [
+      "Plum Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Candied Citrus Peel, Soaked Raisins & Warm Spices"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 47
+  },
+  {
+    "name": "Rich Plum",
+    "slug": "rich-plum",
+    "description": "Rich, slow-baked Rich Plum studded with steeped dried fruits, nuts, and aromatic spices, available in 1 Piece, 400g, 800g, and 1 kg celebration sizes.",
+    "categorySlug": "plum-cakes",
+    "categoryName": "Plum Cakes",
+    "subcategorySlug": "plum-cakes",
+    "basePrice": 360,
+    "weightPrices": {
+      "400g": 360,
+      "800g": 720,
+      "1 kg": 900,
+      "1 Piece": 45
+    },
+    "images": [
+      "/Hero/Mobiles/03M (1).png"
+    ],
+    "availableWeights": [
+      "400g",
+      "800g",
+      "1 kg",
+      "1 Piece"
+    ],
+    "availableFlavours": [
+      "Rich Plum"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Candied Citrus Peel, Soaked Raisins & Warm Spices"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": true,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.95,
+    "reviewCount": 83
+  },
+  {
+    "name": "Exotic Plum",
+    "slug": "exotic-plum",
+    "description": "Rich, slow-baked Exotic Plum studded with steeped dried fruits, nuts, and aromatic spices, available in 1 Piece, 400g, 800g, and 1 kg celebration sizes.",
+    "categorySlug": "plum-cakes",
+    "categoryName": "Plum Cakes",
+    "subcategorySlug": "plum-cakes",
+    "basePrice": 400,
+    "weightPrices": {
+      "400g": 400,
+      "800g": 800,
+      "1 kg": 1000,
+      "1 Piece": 50
+    },
+    "images": [],
+    "availableWeights": [
+      "400g",
+      "800g",
+      "1 kg",
+      "1 Piece"
+    ],
+    "availableFlavours": [
+      "Exotic Plum"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Candied Citrus Peel, Soaked Raisins & Warm Spices"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 46
+  },
+  {
+    "name": "Plum Jealousy",
+    "slug": "plum-jealousy",
+    "description": "Rich, slow-baked Plum Jealousy studded with steeped dried fruits, nuts, and aromatic spices, available in 1 Piece, 400g, 800g, and 1 kg celebration sizes.",
+    "categorySlug": "plum-cakes",
+    "categoryName": "Plum Cakes",
+    "subcategorySlug": "plum-cakes",
+    "basePrice": 440,
+    "weightPrices": {
+      "400g": 440,
+      "800g": 880,
+      "1 kg": 1100,
+      "1 Piece": 55
+    },
+    "images": [],
+    "availableWeights": [
+      "400g",
+      "800g",
+      "1 kg",
+      "1 Piece"
+    ],
+    "availableFlavours": [
+      "Plum Jealousy"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Candied Citrus Peel, Soaked Raisins & Warm Spices"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 46
+  },
+  {
+    "name": "Dates & Carrot",
+    "slug": "dates-carrot",
+    "description": "Rich, slow-baked Dates & Carrot studded with steeped dried fruits, nuts, and aromatic spices, available in 1 Piece, 400g, 800g, and 1 kg celebration sizes.",
+    "categorySlug": "plum-cakes",
+    "categoryName": "Plum Cakes",
+    "subcategorySlug": "plum-cakes",
+    "basePrice": 225,
+    "weightPrices": {
+      "400g": 225,
+      "800g": 450,
+      "1 kg": 560,
+      "1 Piece": 28
+    },
+    "images": [],
+    "availableWeights": [
+      "400g",
+      "800g",
+      "1 kg",
+      "1 Piece"
+    ],
+    "availableFlavours": [
+      "Dates & Carrot"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Arabian Dates",
+      "Fresh Grated Carrot & Warm Spices"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 45
+  },
+  {
+    "name": "Rum Cake",
+    "slug": "rum-cake",
+    "description": "Rich, slow-baked Rum Cake studded with steeped dried fruits, nuts, and aromatic spices, available in 1 Piece, 400g, 800g, and 1 kg celebration sizes.",
+    "categorySlug": "plum-cakes",
+    "categoryName": "Plum Cakes",
+    "subcategorySlug": "plum-cakes",
+    "basePrice": 240,
+    "weightPrices": {
+      "400g": 240,
+      "800g": 480,
+      "1 kg": 600,
+      "1 Piece": 30
+    },
+    "images": [],
+    "availableWeights": [
+      "400g",
+      "800g",
+      "1 kg",
+      "1 Piece"
+    ],
+    "availableFlavours": [
+      "Rum Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Candied Citrus Peel, Soaked Raisins & Warm Spices"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 45
+  },
+  {
+    "name": "Rum & Raisins",
+    "slug": "rum-raisins",
+    "description": "Rich, slow-baked Rum & Raisins studded with steeped dried fruits, nuts, and aromatic spices, available in 1 Piece, 400g, 800g, and 1 kg celebration sizes.",
+    "categorySlug": "plum-cakes",
+    "categoryName": "Plum Cakes",
+    "subcategorySlug": "plum-cakes",
+    "basePrice": 280,
+    "weightPrices": {
+      "400g": 280,
+      "800g": 560,
+      "1 kg": 700,
+      "1 Piece": 35
+    },
+    "images": [],
+    "availableWeights": [
+      "400g",
+      "800g",
+      "1 kg",
+      "1 Piece"
+    ],
+    "availableFlavours": [
+      "Rum & Raisins"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Candied Citrus Peel, Soaked Raisins & Warm Spices"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 45
+  },
+  {
+    "name": "Banana Cake",
+    "slug": "banana-cake",
+    "description": "Rich, slow-baked Banana Cake studded with steeped dried fruits, nuts, and aromatic spices, available in 1 Piece, 400g, 800g, and 1 kg celebration sizes.",
+    "categorySlug": "plum-cakes",
+    "categoryName": "Plum Cakes",
+    "subcategorySlug": "plum-cakes",
+    "basePrice": 240,
+    "weightPrices": {
+      "400g": 240,
+      "800g": 480,
+      "1 kg": 600,
+      "1 Piece": 30
+    },
+    "images": [],
+    "availableWeights": [
+      "400g",
+      "800g",
+      "1 kg",
+      "1 Piece"
+    ],
+    "availableFlavours": [
+      "Banana Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Ripe Banana Compote"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 44
+  },
+  {
+    "name": "Pineapple Cake",
+    "slug": "pineapple-cake",
+    "description": "Rich, slow-baked Pineapple Cake studded with steeped dried fruits, nuts, and aromatic spices, available in 1 Piece, 400g, 800g, and 1 kg celebration sizes.",
+    "categorySlug": "plum-cakes",
+    "categoryName": "Plum Cakes",
+    "subcategorySlug": "plum-cakes",
+    "basePrice": 240,
+    "weightPrices": {
+      "400g": 240,
+      "800g": 480,
+      "1 kg": 600,
+      "1 Piece": 30
+    },
+    "images": [],
+    "availableWeights": [
+      "400g",
+      "800g",
+      "1 kg",
+      "1 Piece"
+    ],
+    "availableFlavours": [
+      "Pineapple Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": true,
+    "ingredients": [
+      "Pineapple Compote"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 44
+  },
+  {
+    "name": "White Forest",
+    "slug": "eggless-white-forest",
+    "description": "100% pure vegetarian Eggless White Forest baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 435,
+    "weightPrices": {
+      "500g": 435,
+      "1 kg": 770
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "White Forest"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "White Chocolate Shavings",
+      "Sweet Cherries",
+      "Vanilla Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 44
+  },
+  {
+    "name": "Black Forest",
+    "slug": "eggless-black-forest",
+    "description": "100% pure vegetarian Eggless Black Forest baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 420,
+    "weightPrices": {
+      "500g": 420,
+      "1 kg": 740
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Black Forest"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Dark Chocolate Shavings",
+      "Red Cherries",
+      "Rich Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 43
+  },
+  {
+    "name": "Butterscotch",
+    "slug": "eggless-butterscotch",
+    "description": "100% pure vegetarian Eggless Butterscotch baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 455,
+    "weightPrices": {
+      "500g": 455,
+      "1 kg": 810
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Butterscotch"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
     "ingredients": [
       "Golden Caramel & Butterscotch Praline",
       "Fresh Dairy Cream"
@@ -5596,109 +4418,37 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 57
+    "reviewCount": 43
   },
   {
-    "name": "Dates Pie",
-    "slug": "dates-pie",
-    "description": "Golden baked Dates Pie filled with rich house-prepared filling and crisp pastry crust (1 kg celebration size).",
-    "categorySlug": "pies",
-    "categoryName": "Pies",
-    "subcategorySlug": "pies",
-    "basePrice": 1300,
+    "name": "Royal Butter Scotch",
+    "slug": "eggless-royal-butter-scotch",
+    "description": "100% pure vegetarian Eggless Royal Butter Scotch baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 485,
     "weightPrices": {
-      "1 kg": 1300
+      "500g": 485,
+      "1 kg": 870
     },
     "images": [],
     "availableWeights": [
+      "500g",
       "1 kg"
     ],
     "availableFlavours": [
-      "Dates Pie"
+      "Royal Butter Scotch"
     ],
     "egglessAvailable": true,
-    "eggOptionAvailable": true,
+    "eggOptionAvailable": false,
     "ingredients": [
-      "Arabian Dates",
+      "Golden Caramel & Butterscotch Praline",
       "Fresh Dairy Cream"
     ],
     "allergens": [
       "Dairy",
       "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 64
-  },
-  {
-    "name": "Walnut Pie",
-    "slug": "walnut-pie",
-    "description": "Golden baked Walnut Pie filled with rich house-prepared filling and crisp pastry crust (1 kg celebration size).",
-    "categorySlug": "pies",
-    "categoryName": "Pies",
-    "subcategorySlug": "pies",
-    "basePrice": 1500,
-    "weightPrices": {
-      "1 kg": 1500
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Walnut Pie"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "California Walnuts",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 71
-  },
-  {
-    "name": "Cashewnut Pie",
-    "slug": "cashewnut-pie",
-    "description": "Golden baked Cashewnut Pie filled with rich house-prepared filling and crisp pastry crust (1 kg celebration size).",
-    "categorySlug": "pies",
-    "categoryName": "Pies",
-    "subcategorySlug": "pies",
-    "basePrice": 1200,
-    "weightPrices": {
-      "1 kg": 1200
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Cashewnut Pie"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Roasted Cashews",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": false,
@@ -5706,102 +4456,30 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 78
+    "reviewCount": 43
   },
   {
-    "name": "Choco Banana Pie",
-    "slug": "choco-banana-pie",
-    "description": "Golden baked Choco Banana Pie filled with rich house-prepared filling and crisp pastry crust (1 kg celebration size).",
-    "categorySlug": "pies",
-    "categoryName": "Pies",
-    "subcategorySlug": "pies",
-    "basePrice": 1300,
+    "name": "Chocolate Truffle",
+    "slug": "eggless-chocolate-truffle",
+    "description": "100% pure vegetarian Eggless Chocolate Truffle baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 565,
     "weightPrices": {
-      "1 kg": 1300
+      "500g": 565,
+      "1 kg": 1030
     },
     "images": [],
     "availableWeights": [
+      "500g",
       "1 kg"
     ],
     "availableFlavours": [
-      "Choco Banana Pie"
+      "Chocolate Truffle"
     ],
     "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Belgian Chocolate Ganache & Cocoa Sponge",
-      "Ripe Banana Compote",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": false,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.9,
-    "reviewCount": 85
-  },
-  {
-    "name": "Pistachio Pie",
-    "slug": "pistachio-pie",
-    "description": "Golden baked Pistachio Pie filled with rich house-prepared filling and crisp pastry crust (1 kg celebration size).",
-    "categorySlug": "pies",
-    "categoryName": "Pies",
-    "subcategorySlug": "pies",
-    "basePrice": 1500,
-    "weightPrices": {
-      "1 kg": 1500
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Pistachio Pie"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
-    "ingredients": [
-      "Roasted Pistachios",
-      "Fresh Dairy Cream"
-    ],
-    "allergens": [
-      "Dairy",
-      "Gluten",
-      "Tree Nuts"
-    ],
-    "preparationTimeHours": 3,
-    "isBestSeller": false,
-    "isFeatured": true,
-    "isActive": true,
-    "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 27
-  },
-  {
-    "name": "Chocochip Pie",
-    "slug": "chocochip-pie",
-    "description": "Golden baked Chocochip Pie filled with rich house-prepared filling and crisp pastry crust (1 kg celebration size).",
-    "categorySlug": "pies",
-    "categoryName": "Pies",
-    "subcategorySlug": "pies",
-    "basePrice": 1300,
-    "weightPrices": {
-      "1 kg": 1300
-    },
-    "images": [],
-    "availableWeights": [
-      "1 kg"
-    ],
-    "availableFlavours": [
-      "Chocochip Pie"
-    ],
-    "egglessAvailable": true,
-    "eggOptionAvailable": true,
+    "eggOptionAvailable": false,
     "ingredients": [
       "Belgian Chocolate Ganache & Cocoa Sponge",
       "Fresh Dairy Cream"
@@ -5816,28 +4494,261 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isActive": true,
     "itemType": "cake",
     "averageRating": 4.8,
-    "reviewCount": 34
+    "reviewCount": 42
   },
   {
-    "name": "Milkchip Pie",
-    "slug": "milkchip-pie",
-    "description": "Golden baked Milkchip Pie filled with rich house-prepared filling and crisp pastry crust (1 kg celebration size).",
-    "categorySlug": "pies",
-    "categoryName": "Pies",
-    "subcategorySlug": "pies",
-    "basePrice": 1300,
+    "name": "Fruit Flavour Cake",
+    "slug": "eggless-fruit-flavour-cake",
+    "description": "100% pure vegetarian Eggless Fruit Flavour Cake baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 510,
     "weightPrices": {
-      "1 kg": 1300
+      "500g": 510,
+      "1 kg": 920
     },
     "images": [],
     "availableWeights": [
+      "500g",
       "1 kg"
     ],
     "availableFlavours": [
-      "Milkchip Pie"
+      "Fruit Flavour Cake"
     ],
     "egglessAvailable": true,
-    "eggOptionAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Seasonal Fruit Compote",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 42
+  },
+  {
+    "name": "Rich Chocolate",
+    "slug": "eggless-rich-chocolate",
+    "description": "100% pure vegetarian Eggless Rich Chocolate baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 675,
+    "weightPrices": {
+      "500g": 675,
+      "1 kg": 1250
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Rich Chocolate"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 42
+  },
+  {
+    "name": "Milky Nut Cake",
+    "slug": "eggless-milky-nut-cake",
+    "description": "100% pure vegetarian Eggless Milky Nut Cake baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 625,
+    "weightPrices": {
+      "500g": 625,
+      "1 kg": 1150
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Milky Nut Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Fresh Whipped Dairy Cream",
+      "Artisanal Bakery Sponge"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 41
+  },
+  {
+    "name": "Mexican Coffee",
+    "slug": "eggless-mexican-coffee",
+    "description": "100% pure vegetarian Eggless Mexican Coffee baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 675,
+    "weightPrices": {
+      "500g": 675,
+      "1 kg": 1250
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Mexican Coffee"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Roasted Espresso Coffee",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 41
+  },
+  {
+    "name": "Spanish Delight",
+    "slug": "eggless-spanish-delight",
+    "description": "100% pure vegetarian Eggless Spanish Delight baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 675,
+    "weightPrices": {
+      "500g": 675,
+      "1 kg": 1250
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Spanish Delight"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Fresh Whipped Dairy Cream",
+      "Artisanal Bakery Sponge"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 41
+  },
+  {
+    "name": "Tender Coconut Cake",
+    "slug": "eggless-tender-coconut-cake",
+    "description": "100% pure vegetarian Eggless Tender Coconut Cake baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 675,
+    "weightPrices": {
+      "500g": 675,
+      "1 kg": 1250
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Tender Coconut Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Tender Coconut & Shredded Coconut",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 40
+  },
+  {
+    "name": "Milk Belgium",
+    "slug": "eggless-milk-belgium",
+    "description": "100% pure vegetarian Eggless Milk Belgium baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 675,
+    "weightPrices": {
+      "500g": 675,
+      "1 kg": 1250
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Milk Belgium"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
     "ingredients": [
       "Belgian Milk Couverture",
       "Fresh Dairy Cream"
@@ -5851,7 +4762,314 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "isFeatured": true,
     "isActive": true,
     "itemType": "cake",
-    "averageRating": 4.85,
-    "reviewCount": 41
+    "averageRating": 4.8,
+    "reviewCount": 40
+  },
+  {
+    "name": "Chocolate Dutch Truffle",
+    "slug": "eggless-chocolate-dutch-truffle",
+    "description": "100% pure vegetarian Eggless Chocolate Dutch Truffle baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 615,
+    "weightPrices": {
+      "500g": 615,
+      "1 kg": 1130
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Chocolate Dutch Truffle"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 40
+  },
+  {
+    "name": "Choco Almond",
+    "slug": "eggless-choco-almond",
+    "description": "100% pure vegetarian Eggless Choco Almond baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 600,
+    "weightPrices": {
+      "500g": 600,
+      "1 kg": 1100
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Choco Almond"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Toasted Almonds",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 39
+  },
+  {
+    "name": "Magic Chocolate",
+    "slug": "eggless-magic-chocolate",
+    "description": "100% pure vegetarian Eggless Magic Chocolate baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 600,
+    "weightPrices": {
+      "500g": 600,
+      "1 kg": 1100
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Magic Chocolate"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 39
+  },
+  {
+    "name": "Choco Dragon Truffle",
+    "slug": "eggless-choco-dragon-truffle",
+    "description": "100% pure vegetarian Eggless Choco Dragon Truffle baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 675,
+    "weightPrices": {
+      "500g": 675,
+      "1 kg": 1250
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Choco Dragon Truffle"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 39
+  },
+  {
+    "name": "Choco Crunchy",
+    "slug": "eggless-choco-crunchy",
+    "description": "100% pure vegetarian Eggless Choco Crunchy baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 675,
+    "weightPrices": {
+      "500g": 675,
+      "1 kg": 1250
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Choco Crunchy"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Belgian Chocolate Ganache & Cocoa Sponge",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 38
+  },
+  {
+    "name": "Classic Vanilla",
+    "slug": "eggless-classic-vanilla",
+    "description": "100% pure vegetarian Eggless Classic Vanilla baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 455,
+    "weightPrices": {
+      "500g": 455,
+      "1 kg": 810
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Classic Vanilla"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Fresh Whipped Dairy Cream",
+      "Artisanal Bakery Sponge"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 38
+  },
+  {
+    "name": "Payasam Cake",
+    "slug": "eggless-payasam-cake",
+    "description": "100% pure vegetarian Eggless Payasam Cake baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 600,
+    "weightPrices": {
+      "500g": 600,
+      "1 kg": 1100
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Payasam Cake"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Traditional Indian Mithai & Cardamom",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": false,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 38
+  },
+  {
+    "name": "Rich Almond",
+    "slug": "eggless-rich-almond",
+    "description": "100% pure vegetarian Eggless Rich Almond baked fresh with soft sponge and creamy frosting in 500g and 1 kg celebration sizes.",
+    "categorySlug": "eggless-cakes",
+    "categoryName": "Eggless Cakes",
+    "subcategorySlug": "eggless-cakes",
+    "basePrice": 620,
+    "weightPrices": {
+      "500g": 620,
+      "1 kg": 1140
+    },
+    "images": [],
+    "availableWeights": [
+      "500g",
+      "1 kg"
+    ],
+    "availableFlavours": [
+      "Rich Almond"
+    ],
+    "egglessAvailable": true,
+    "eggOptionAvailable": false,
+    "ingredients": [
+      "Toasted Almonds",
+      "Fresh Dairy Cream"
+    ],
+    "allergens": [
+      "Dairy",
+      "Gluten",
+      "Tree Nuts"
+    ],
+    "preparationTimeHours": 3,
+    "isBestSeller": false,
+    "isFeatured": true,
+    "isActive": true,
+    "itemType": "cake",
+    "averageRating": 4.8,
+    "reviewCount": 37
   }
 ];

@@ -78,7 +78,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 11:00 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Ambalathinkara.webp',
+        image: '/Branches/Ambalathinkara.png',
         isActive: true
       },
       {
@@ -97,7 +97,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Kumarapuram.jpg',
+        image: '/Branches/kumarapuram.png',
         isActive: true
       },
       {
@@ -116,7 +116,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Ulloor.webp',
+        image: '/Branches/Ulloor.png',
         isActive: true
       },
       {
@@ -135,7 +135,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Vattapaara.webp',
+        image: '/Branches/Vattapaara.png',
         isActive: true
       },
       {
@@ -154,8 +154,8 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 11:00 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Branches/Vettu%20road.webp',
-        imageZoomOut: true,
+        image: '/Branches/Vetturoad.png',
+        imageZoomOut: false,
         isActive: true
       },
       {
@@ -174,7 +174,7 @@ export const seedDatabase = async () => {
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        image: '/Cakes/Red-velvet.webp',
+        image: '/Cakes/11.jpg.jpeg',
         isActive: true
       },
       {
