@@ -205,7 +205,7 @@ export const sendOtpViaGoogleScript = async (params: {
   };
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
+  const timeout = setTimeout(() => controller.abort(), 20000);
 
   try {
     let response = await fetch(scriptUrl, {
@@ -258,6 +258,12 @@ export const sendOtpViaGoogleScript = async (params: {
         typeof parsed.error === 'string')
     ) {
       throw new Error(parsed.message || parsed.error || 'Failed to send OTP via Google Script.');
+    }
+
+    if (!parsed && /accounts\.google\.com|ServiceLogin|Script function not found:\s*doGet/i.test(rawText)) {
+      throw new Error(
+        'Google Apps Script Web App rejected the request. Ensure deployment access is set to "Anyone" and doPost/doGet is deployed.'
+      );
     }
 
     // Some Apps Script deployments return an HTML page containing "Script function not found: doPost" with 200 OK
