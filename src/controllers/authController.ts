@@ -1,25 +1,204 @@
 import { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 import { User, UserRole } from '../models/User.js';
 import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
+import {
+  createAndStoreOtp,
+  verifyStoredOtp,
+  clearStoredOtp,
+  sendOtpViaGoogleScript,
+  maskEmail,
+} from '../services/otpService.js';
+import { OtpPurpose } from '../models/OtpVerification.js';
+
+const getJwtSecret = () => process.env.JWT_SECRET || 'chefscakeworld_default_jwt_secret_2026';
 
 const generateToken = (userId: string, role: string): string => {
-  const secret = process.env.JWT_SECRET || 'chefscakeworld_default_jwt_secret_2026';
+  const secret = getJwtSecret();
   const expiresIn = process.env.JWT_EXPIRES_IN || '7d';
   return jwt.sign({ id: userId, role }, secret, { expiresIn } as any);
 };
 
+const generateOtpVerificationToken = (email: string): string => {
+  return jwt.sign({ email: email.toLowerCase().trim(), otpVerified: true, purpose: 'signup' }, getJwtSecret(), {
+    expiresIn: '15m',
+  } as any);
+};
+
+const isValidEmail = (email: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+export const sendOtp = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const rawPurpose = String(req.body?.purpose || 'signup').toLowerCase().trim();
+    const purpose: OtpPurpose = rawPurpose === 'login' ? 'login' : 'signup';
+    const rawIdentifier = String(req.body?.email || req.body?.emailOrPhone || '').trim();
+    let targetEmail = rawIdentifier.toLowerCase();
+    let recipientName = String(req.body?.name || '').trim();
+
+    if (!rawIdentifier) {
+      res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
+      return;
+    }
+
+    const dbConnected = mongoose.connection.readyState === 1;
+
+    if (purpose === 'login') {
+      if (dbConnected) {
+        const user = await User.findOne(
+          rawIdentifier.includes('@')
+            ? { email: targetEmail }
+            : { $or: [{ email: targetEmail }, { phone: rawIdentifier }] }
+        );
+        if (!user) {
+          res.status(404).json({ success: false, message: 'No account found with this email or phone.' });
+          return;
+        }
+        if (!user.isActive) {
+          res.status(403).json({ success: false, message: 'Your account is deactivated. Contact store support.' });
+          return;
+        }
+        targetEmail = user.email;
+        recipientName = recipientName || user.name;
+      }
+    } else if (dbConnected) {
+      const existing = await User.findOne({ email: targetEmail });
+      if (existing) {
+        res.status(400).json({ success: false, message: 'An account with this email already exists.' });
+        return;
+      }
+    }
+
+    if (!isValidEmail(targetEmail)) {
+      res.status(400).json({ success: false, message: 'Please provide a valid email address to receive your OTP.' });
+      return;
+    }
+
+    const { otp } = await createAndStoreOtp(targetEmail, purpose);
+    await sendOtpViaGoogleScript({
+      email: targetEmail,
+      otp,
+      name: recipientName || undefined,
+      purpose,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: `OTP sent to ${maskEmail(targetEmail)}.`,
+      email: targetEmail,
+      maskedEmail: maskEmail(targetEmail),
+      expiresInSeconds: 600,
+    });
+  } catch (error: any) {
+    const msg = error?.message || 'Could not send OTP.';
+    const status = /wait \d+s/i.test(msg) ? 429 : 500;
+    res.status(status).json({ success: false, message: msg });
+  }
+};
+
+export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const rawPurpose = String(req.body?.purpose || 'signup').toLowerCase().trim();
+    const purpose: OtpPurpose = rawPurpose === 'login' ? 'login' : 'signup';
+    const rawIdentifier = String(req.body?.email || req.body?.emailOrPhone || '').trim();
+    const otp = String(req.body?.otp || '').trim();
+
+    if (!rawIdentifier || !/^\d{6}$/.test(otp)) {
+      res.status(400).json({ success: false, message: 'Please enter a valid email and 6-digit OTP code.' });
+      return;
+    }
+
+    let targetEmail = rawIdentifier.toLowerCase();
+    const dbConnected = mongoose.connection.readyState === 1;
+
+    if (purpose === 'login' && !rawIdentifier.includes('@') && dbConnected) {
+      const lookup = await User.findOne({ phone: rawIdentifier });
+      if (lookup) targetEmail = lookup.email;
+    }
+
+    await verifyStoredOtp(targetEmail, purpose, otp);
+
+    if (purpose === 'login') {
+      if (!dbConnected) {
+        res.status(503).json({ success: false, message: 'Database unavailable for account login.' });
+        return;
+      }
+
+      const user = await User.findOne({ email: targetEmail });
+      if (!user) {
+        res.status(404).json({ success: false, message: 'User not found.' });
+        return;
+      }
+      if (!user.isActive) {
+        res.status(403).json({ success: false, message: 'Your account is deactivated. Contact store support.' });
+        return;
+      }
+
+      await clearStoredOtp(targetEmail, 'login');
+      const token = generateToken(user._id.toString(), user.role);
+
+      res.cookie('token', token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+      });
+
+      res.status(200).json({
+        success: true,
+        message: 'OTP verified. Login successful.',
+        token,
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          role: user.role,
+          branchId: user.branchId,
+          branchCode: user.branchCode,
+        },
+      });
+      return;
+    }
+
+    const verificationToken = generateOtpVerificationToken(targetEmail);
+    res.status(200).json({
+      success: true,
+      message: 'Email verified successfully.',
+      verificationToken,
+    });
+  } catch (error: any) {
+    const msg = error?.message || 'OTP verification failed.';
+    const status = /invalid otp|expired|too many/i.test(msg) ? 400 : 500;
+    res.status(status).json({ success: false, message: msg });
+  }
+};
+
 export const register = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { name, email, phone, password } = req.body;
+    const { name, email, phone, password, otpVerificationToken } = req.body;
 
     if (!name || !email || !phone || !password) {
       res.status(400).json({ success: false, message: 'Please provide all required fields (name, email, phone, password).' });
       return;
     }
 
+    const cleanEmail = email.toLowerCase().trim();
+    if (otpVerificationToken) {
+      try {
+        const decoded = jwt.verify(String(otpVerificationToken), getJwtSecret()) as any;
+        if (!decoded?.otpVerified || decoded?.email !== cleanEmail) {
+          res.status(400).json({ success: false, message: 'Invalid OTP verification token for this email.' });
+          return;
+        }
+      } catch {
+        res.status(400).json({ success: false, message: 'OTP verification expired. Please verify your email again.' });
+        return;
+      }
+    }
+
     const existingUser = await User.findOne({
-      $or: [{ email: email.toLowerCase().trim() }, { phone: phone.trim() }]
+      $or: [{ email: cleanEmail }, { phone: phone.trim() }]
     });
 
     if (existingUser) {
@@ -29,11 +208,13 @@ export const register = async (req: Request, res: Response): Promise<void> => {
 
     const user = await User.create({
       name: name.trim(),
-      email: email.toLowerCase().trim(),
+      email: cleanEmail,
       phone: phone.trim(),
       password,
       role: UserRole.CUSTOMER
     });
+
+    await clearStoredOtp(cleanEmail, 'signup');
 
     const token = generateToken(user._id.toString(), user.role);
 

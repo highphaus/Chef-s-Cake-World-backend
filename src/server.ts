@@ -4,16 +4,18 @@ import { connectDB } from './config/db.js';
 
 dotenv.config();
 
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
 
 const startServer = async () => {
-  await connectDB();
   const app = createApp();
 
-  const server = app.listen(PORT, () => {
+  // Bind HTTP port immediately so cloud hosts (Render) detect the open port without waiting for DB selection
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`[Chef's Cake World] Enterprise Backend Server running on port ${PORT}`);
     console.log(`[API Docs] Health endpoint available at http://localhost:${PORT}/api/health`);
   });
+
+  void connectDB();
 
   server.on('error', (error: any) => {
     if (error.code === 'EADDRINUSE') {

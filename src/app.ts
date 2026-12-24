@@ -65,7 +65,16 @@ export const createApp = (): Application => {
   app.use(cookieParser());
   app.use(morgan('dev'));
 
-  // Healthcheck
+  // Root & Healthcheck endpoints (supports Render default '/' check as well as '/api/health')
+  app.get('/', (req: Request, res: Response) => {
+    res.status(200).json({
+      status: 'UP',
+      service: "Chef's Cake World Backend",
+      health: '/api/health',
+      timestamp: new Date().toISOString(),
+    });
+  });
+
   app.get('/api/health', (req: Request, res: Response) => {
     res.status(200).json({
       status: 'UP',
