@@ -19,8 +19,8 @@ import { errorHandler } from './middleware/errorHandler.js';
 export const createApp = (): Application => {
   const app = express();
 
-  // Security headers
-  app.use(helmet());
+  // Security headers (cross-origin allowed for separate Vercel frontend domain)
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
   // CORS configuration
   const allowedOrigins = [
