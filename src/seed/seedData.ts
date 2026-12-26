@@ -23,7 +23,7 @@ export const seedDatabase = async () => {
       await Settings.create({
         businessName: "Chef's Cake World",
         tagline: 'Crafting Moments of Pure Bliss & Sweetness',
-        email: 'contact@chefscakeworld.com',
+        email: 'chefs.cakeworld@gmail.com',
         phone: '+91 98470 12345',
         whatsappNumber: '+91 98470 12345',
         address: 'Alamcode Junction, NH66, Thiruvananthapuram, Kerala 695102',
@@ -70,7 +70,7 @@ export const seedDatabase = async () => {
         state: 'Kerala',
         pincode: '695582',
         phone: '+91 70252 17777',
-        email: 'ambalathinkara@chefscakeworld.com',
+        email: 'chefs.cakeworld@gmail.com',
         coordinates: { lat: 8.5721, lng: 76.8682 },
         serviceablePincodes: ['695582', '695581', '695583', '695584', '695585', '695586'],
         deliveryZones: [
@@ -89,7 +89,7 @@ export const seedDatabase = async () => {
         state: 'Kerala',
         pincode: '695011',
         phone: '+91 90722 22655',
-        email: 'kumarapuram@chefscakeworld.com',
+        email: 'chefs.cakeworld@gmail.com',
         coordinates: { lat: 8.5147, lng: 76.9284 },
         serviceablePincodes: ['695011', '695033', '695037', '695024', '695035', '695001', '695004', '695014', '695030'],
         deliveryZones: [
@@ -108,7 +108,7 @@ export const seedDatabase = async () => {
         state: 'Kerala',
         pincode: '695011',
         phone: '+91 80866 66207',
-        email: 'ulloor@chefscakeworld.com',
+        email: 'chefs.cakeworld@gmail.com',
         coordinates: { lat: 8.5303, lng: 76.9208 },
         serviceablePincodes: ['695011', '695017', '695015', '695016', '695081', '695044', '695031', '695005'],
         deliveryZones: [
@@ -127,7 +127,7 @@ export const seedDatabase = async () => {
         state: 'Kerala',
         pincode: '695028',
         phone: '+91 97458 41777',
-        email: 'vattappara@chefscakeworld.com',
+        email: 'chefs.cakeworld@gmail.com',
         coordinates: { lat: 8.6015, lng: 76.9537 },
         serviceablePincodes: ['695028', '695043', '695561', '695541', '695542', '695562'],
         deliveryZones: [
@@ -146,7 +146,7 @@ export const seedDatabase = async () => {
         state: 'Kerala',
         pincode: '695301',
         phone: '+91 89210 29932',
-        email: 'vetturoad@chefscakeworld.com',
+        email: 'chefs.cakeworld@gmail.com',
         coordinates: { lat: 8.583323, lng: 76.8626016 },
         serviceablePincodes: ['695301', '695582', '695316', '695584', '695589', '695302'],
         deliveryZones: [
@@ -166,7 +166,7 @@ export const seedDatabase = async () => {
         state: 'Kerala',
         pincode: '695102',
         phone: '+91 98479 60677',
-        email: 'alamcode@chefscakeworld.com',
+        email: 'chefs.cakeworld@gmail.com',
         coordinates: { lat: 8.6965, lng: 76.8142 },
         serviceablePincodes: ['695101', '695102', '695103', '695104', '695105', '695605', '695606', '695601', '695304', '695306', '695308', '695309'],
         deliveryZones: [
@@ -185,7 +185,7 @@ export const seedDatabase = async () => {
         state: 'Kerala',
         pincode: '695317',
         phone: '+91 89210 29932',
-        email: 'keezhthonnakkal@chefscakeworld.com',
+        email: 'chefs.cakeworld@gmail.com',
         coordinates: { lat: 8.6275, lng: 76.8542 },
         serviceablePincodes: ['695317', '695316', '695302', '695313', '695305'],
         deliveryZones: [

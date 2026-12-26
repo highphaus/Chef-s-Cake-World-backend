@@ -30,7 +30,7 @@ const settingsSchema = new Schema<ISettingsDocument>(
   {
     businessName: { type: String, default: "Chef's Cake World" },
     tagline: { type: String, default: 'Crafting Moments of Pure Bliss & Sweetness' },
-    email: { type: String, default: 'contact@chefscakeworld.com' },
+    email: { type: String, default: 'chefs.cakeworld@gmail.com' },
     phone: { type: String, default: '+91 98470 12345' },
     whatsappNumber: { type: String, default: '+91 98470 12345' },
     address: { type: String, default: 'Alamcode Junction, NH66, Thiruvananthapuram, Kerala 695102' },
