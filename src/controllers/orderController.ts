@@ -432,6 +432,110 @@ export const updateOrderStatus = async (req: AuthenticatedRequest, res: Response
   }
 };
 
+export const updateOrderAdmin = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const orFilters: any[] = [{ orderNumber: id }];
+    if (mongoose.Types.ObjectId.isValid(id)) {
+      orFilters.push({ _id: id });
+    }
+    const order = await Order.findOne({ $or: orFilters });
+    if (!order) {
+      res.status(404).json({ success: false, message: 'Order not found' });
+      return;
+    }
+
+    const body = req.body || {};
+    const previousStatus = order.orderStatus;
+
+    if (body.customer) {
+      if (body.customer.name !== undefined) order.customer.name = String(body.customer.name).trim();
+      if (body.customer.email !== undefined) order.customer.email = String(body.customer.email).toLowerCase().trim();
+      if (body.customer.phone !== undefined) order.customer.phone = String(body.customer.phone).trim();
+    }
+    if (body.deliveryAddress) {
+      const addr = body.deliveryAddress;
+      if (addr.house !== undefined) order.deliveryAddress.house = String(addr.house).trim();
+      if (addr.street !== undefined) order.deliveryAddress.street = String(addr.street).trim();
+      if (addr.area !== undefined) order.deliveryAddress.area = String(addr.area).trim();
+      if (addr.city !== undefined) order.deliveryAddress.city = String(addr.city).trim();
+      if (addr.pincode !== undefined) order.deliveryAddress.pincode = String(addr.pincode).trim();
+      if (addr.landmark !== undefined) order.deliveryAddress.landmark = String(addr.landmark).trim();
+    }
+    if (body.branch) {
+      if (body.branch.branchId !== undefined) order.branch.branchId = body.branch.branchId;
+      if (body.branch.branchName !== undefined) order.branch.branchName = String(body.branch.branchName).trim();
+      if (body.branch.phone !== undefined) order.branch.phone = String(body.branch.phone).trim();
+      if (body.branch.address !== undefined) order.branch.address = String(body.branch.address).trim();
+    }
+    if (body.deliveryType === 'DELIVERY' || body.deliveryType === 'PICKUP') {
+      order.deliveryType = body.deliveryType;
+    }
+    if (body.deliveryDate !== undefined) order.deliveryDate = String(body.deliveryDate).trim();
+    if (body.deliverySlot !== undefined) order.deliverySlot = String(body.deliverySlot).trim();
+    if (body.orderNotes !== undefined) order.orderNotes = String(body.orderNotes);
+    if (body.totalAmount !== undefined && !Number.isNaN(Number(body.totalAmount))) {
+      order.totalAmount = Math.max(0, Number(body.totalAmount));
+    }
+    if (body.paymentStatus && Object.values(PaymentStatus).includes(body.paymentStatus)) {
+      order.paymentStatus = body.paymentStatus;
+    }
+    if (body.orderStatus && Object.values(OrderStatus).includes(body.orderStatus)) {
+      order.orderStatus = body.orderStatus;
+    }
+
+    order.timeline.push({
+      status: order.orderStatus,
+      timestamp: new Date(),
+      updatedBy: req.user ? `${req.user.name} (${req.user.role})` : 'Admin',
+      note: String(body.editNote || 'Order details updated in Admin Panel'),
+    });
+
+    await order.save();
+    if (previousStatus !== order.orderStatus) {
+      await dispatchOrderStatusChangeNotification(order, previousStatus, order.orderStatus);
+    }
+
+    res.status(200).json({ success: true, message: 'Order updated successfully', order });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error updating order' });
+  }
+};
+
+export const deleteOrderAdmin = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const orFilters: any[] = [{ orderNumber: id }];
+    if (mongoose.Types.ObjectId.isValid(id)) {
+      orFilters.push({ _id: id });
+    }
+    const order = await Order.findOne({ $or: orFilters });
+    if (!order) {
+      res.status(404).json({ success: false, message: 'Order not found' });
+      return;
+    }
+
+    await Order.deleteOne({ _id: order._id });
+    res.status(200).json({ success: true, message: `Order ${order.orderNumber} deleted successfully.` });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error deleting order' });
+  }
+};
+
+export const deleteWhatsAppAttemptAdmin = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const orFilters: any[] = [{ attemptRef: id }];
+    if (mongoose.Types.ObjectId.isValid(id)) {
+      orFilters.push({ _id: id });
+    }
+    await OrderAttempt.deleteOne({ $or: orFilters });
+    res.status(200).json({ success: true, message: 'WhatsApp activity record deleted.' });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error deleting attempt' });
+  }
+};
+
 export const getBranchOrders = async (req: Request, res: Response): Promise<void> => {
   try {
     const branchKey = String(req.params.branchCode || '').trim();

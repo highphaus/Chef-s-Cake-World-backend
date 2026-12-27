@@ -4,6 +4,9 @@ import {
   getMyOrders,
   getOrderById,
   updateOrderStatus,
+  updateOrderAdmin,
+  deleteOrderAdmin,
+  deleteWhatsAppAttemptAdmin,
   getBranchOrders,
   getAllOrdersAdmin,
   recordWhatsAppAttempt,
@@ -30,6 +33,12 @@ router.get(
   authorizeRoles(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.BRANCH_MANAGER),
   getWhatsAppAttempts
 );
+router.delete(
+  '/whatsapp-attempt/:id',
+  authenticate,
+  authorizeRoles(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.BRANCH_MANAGER),
+  deleteWhatsAppAttemptAdmin
+);
 router.get(
   '/branch/:branchCode',
   authenticate,
@@ -42,6 +51,27 @@ router.get(
   getBranchOrders
 );
 router.get('/:id', getOrderById);
+router.put(
+  '/:id',
+  authenticate,
+  authorizeRoles(
+    UserRole.SUPER_ADMIN,
+    UserRole.ADMIN,
+    UserRole.BRANCH_MANAGER,
+    UserRole.BRANCH_STAFF
+  ),
+  updateOrderAdmin
+);
+router.delete(
+  '/:id',
+  authenticate,
+  authorizeRoles(
+    UserRole.SUPER_ADMIN,
+    UserRole.ADMIN,
+    UserRole.BRANCH_MANAGER
+  ),
+  deleteOrderAdmin
+);
 router.patch(
   '/:id/status',
   authenticate,
