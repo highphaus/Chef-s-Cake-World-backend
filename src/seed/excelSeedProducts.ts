@@ -3950,7 +3950,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "availableFlavours": [
       "Plum Cake"
     ],
-    "egglessAvailable": true,
+    "egglessAvailable": false,
     "eggOptionAvailable": true,
     "ingredients": [
       "Candied Citrus Peel, Soaked Raisins & Warm Spices"
@@ -3958,7 +3958,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "allergens": [
       "Dairy",
       "Gluten",
-      "Tree Nuts"
+      "Tree Nuts",
+      "Egg"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
@@ -3994,7 +3995,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "availableFlavours": [
       "Rich Plum"
     ],
-    "egglessAvailable": true,
+    "egglessAvailable": false,
     "eggOptionAvailable": true,
     "ingredients": [
       "Candied Citrus Peel, Soaked Raisins & Warm Spices"
@@ -4002,7 +4003,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "allergens": [
       "Dairy",
       "Gluten",
-      "Tree Nuts"
+      "Tree Nuts",
+      "Egg"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
@@ -4038,7 +4040,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "availableFlavours": [
       "Exotic Plum"
     ],
-    "egglessAvailable": true,
+    "egglessAvailable": false,
     "eggOptionAvailable": true,
     "ingredients": [
       "Candied Citrus Peel, Soaked Raisins & Warm Spices"
@@ -4046,7 +4048,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "allergens": [
       "Dairy",
       "Gluten",
-      "Tree Nuts"
+      "Tree Nuts",
+      "Egg"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
@@ -4082,7 +4085,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "availableFlavours": [
       "Plum Jealousy"
     ],
-    "egglessAvailable": true,
+    "egglessAvailable": false,
     "eggOptionAvailable": true,
     "ingredients": [
       "Candied Citrus Peel, Soaked Raisins & Warm Spices"
@@ -4090,7 +4093,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "allergens": [
       "Dairy",
       "Gluten",
-      "Tree Nuts"
+      "Tree Nuts",
+      "Egg"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
@@ -4126,7 +4130,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "availableFlavours": [
       "Dates & Carrot"
     ],
-    "egglessAvailable": true,
+    "egglessAvailable": false,
     "eggOptionAvailable": true,
     "ingredients": [
       "Arabian Dates",
@@ -4134,7 +4138,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     ],
     "allergens": [
       "Dairy",
-      "Gluten"
+      "Gluten",
+      "Egg"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
@@ -4170,7 +4175,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "availableFlavours": [
       "Rum Cake"
     ],
-    "egglessAvailable": true,
+    "egglessAvailable": false,
     "eggOptionAvailable": true,
     "ingredients": [
       "Candied Citrus Peel, Soaked Raisins & Warm Spices"
@@ -4178,7 +4183,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "allergens": [
       "Dairy",
       "Gluten",
-      "Tree Nuts"
+      "Tree Nuts",
+      "Egg"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
@@ -4214,7 +4220,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "availableFlavours": [
       "Rum & Raisins"
     ],
-    "egglessAvailable": true,
+    "egglessAvailable": false,
     "eggOptionAvailable": true,
     "ingredients": [
       "Candied Citrus Peel, Soaked Raisins & Warm Spices"
@@ -4222,7 +4228,8 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "allergens": [
       "Dairy",
       "Gluten",
-      "Tree Nuts"
+      "Tree Nuts",
+      "Egg"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
@@ -4258,14 +4265,15 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "availableFlavours": [
       "Banana Cake"
     ],
-    "egglessAvailable": true,
+    "egglessAvailable": false,
     "eggOptionAvailable": true,
     "ingredients": [
       "Ripe Banana Compote"
     ],
     "allergens": [
       "Dairy",
-      "Gluten"
+      "Gluten",
+      "Egg"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,
@@ -4301,14 +4309,15 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "availableFlavours": [
       "Pineapple Cake"
     ],
-    "egglessAvailable": true,
+    "egglessAvailable": false,
     "eggOptionAvailable": true,
     "ingredients": [
       "Pineapple Compote"
     ],
     "allergens": [
       "Dairy",
-      "Gluten"
+      "Gluten",
+      "Egg"
     ],
     "preparationTimeHours": 3,
     "isBestSeller": true,

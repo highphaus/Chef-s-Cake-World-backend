@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { Order, OrderStatus, PaymentMethod, PaymentStatus } from '../models/Order.js';
+import { OrderAttempt } from '../models/OrderAttempt.js';
 import { Branch } from '../models/Branch.js';
 import { Product } from '../models/Product.js';
 import { Cart } from '../models/Cart.js';
@@ -445,6 +446,7 @@ export const getBranchOrders = async (req: Request, res: Response): Promise<void
     const orders = await Order.find({
       $or: [
         ...(branchDoc ? [{ 'branch.branchId': branchDoc._id }] : []),
+        { 'branch.branchId': branchKey.toUpperCase() },
         { 'branch.branchName': { $regex: shortToken, $options: 'i' } }
       ]
     })
@@ -456,6 +458,98 @@ export const getBranchOrders = async (req: Request, res: Response): Promise<void
     res.status(200).json({ success: true, orders });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error fetching branch orders' });
+  }
+};
+
+export const getAllOrdersAdmin = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const limit = Math.min(250, Math.max(1, Number(req.query.limit) || 200));
+    const orders = await Order.find()
+      .select('-timeline -__v')
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .lean();
+
+    res.set('Cache-Control', 'private, no-store');
+    res.status(200).json({ success: true, orders });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error fetching admin orders' });
+  }
+};
+
+export const recordWhatsAppAttempt = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const body = req.body || {};
+    const attemptRef =
+      typeof body.attemptRef === 'string' && body.attemptRef.trim()
+        ? body.attemptRef.trim()
+        : `CCW-TRY-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
+
+    const dbReady = mongoose.connection.readyState === 1;
+    const sanitizedItems = Array.isArray(body.items)
+      ? body.items.slice(0, 25).map((item: any) => ({
+          productName: String(item.productName || 'Cake'),
+          selectedWeight: String(item.selectedWeight || ''),
+          selectedFlavour: String(item.selectedFlavour || ''),
+          isEggless: Boolean(item.isEggless),
+          unitPrice: Number(item.unitPrice) || 0,
+          quantity: Math.max(1, Number(item.quantity) || 1),
+          totalPrice: Number(item.totalPrice) || 0,
+        }))
+      : [];
+
+    if (!dbReady) {
+      res.status(200).json({ success: true, attempt: { attemptRef, ...body } });
+      return;
+    }
+
+    const attempt = await OrderAttempt.findOneAndUpdate(
+      { attemptRef },
+      {
+        attemptRef,
+        status: ['SENT_TO_WHATSAPP', 'LOGIN_REQUIRED', 'INCOMPLETE_FORM'].includes(body.status)
+          ? body.status
+          : 'SENT_TO_WHATSAPP',
+        reason: String(body.reason || ''),
+        source: body.source === 'CUSTOM_CAKE' ? 'CUSTOM_CAKE' : 'CHECKOUT',
+        customer: {
+          userId: req.user?._id || undefined,
+          name: String(body.customer?.name || req.user?.name || 'Guest Customer'),
+          email: String(body.customer?.email || req.user?.email || ''),
+          phone: String(body.customer?.phone || req.user?.phone || ''),
+        },
+        branch: {
+          branchCode: String(body.branch?.branchCode || ''),
+          branchName: String(body.branch?.branchName || "Chef's Cake World"),
+          phone: String(body.branch?.phone || ''),
+        },
+        pincode: String(body.pincode || ''),
+        deliveryType: body.deliveryType === 'PICKUP' ? 'PICKUP' : 'DELIVERY',
+        items: sanitizedItems,
+        totalAmount: Math.max(0, Number(body.totalAmount) || 0),
+        orderNumber: String(body.orderNumber || ''),
+        whatsappUrl: String(body.whatsappUrl || ''),
+      },
+      { upsert: true, new: true }
+    );
+
+    res.status(201).json({ success: true, attempt });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error logging order attempt' });
+  }
+};
+
+export const getWhatsAppAttempts = async (_req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const attempts = await OrderAttempt.find()
+      .sort({ createdAt: -1 })
+      .limit(100)
+      .lean();
+
+    res.set('Cache-Control', 'private, no-store');
+    res.status(200).json({ success: true, attempts });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error fetching WhatsApp order attempts' });
   }
 };
 

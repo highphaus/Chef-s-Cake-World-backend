@@ -4,7 +4,10 @@ import {
   getMyOrders,
   getOrderById,
   updateOrderStatus,
-  getBranchOrders
+  getBranchOrders,
+  getAllOrdersAdmin,
+  recordWhatsAppAttempt,
+  getWhatsAppAttempts
 } from '../controllers/orderController.js';
 import { authenticate, optionalAuthenticate } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/rbacMiddleware.js';
@@ -13,7 +16,20 @@ import { UserRole } from '../models/User.js';
 const router = Router();
 
 router.post('/', optionalAuthenticate, createOrder);
+router.post('/whatsapp-attempt', optionalAuthenticate, recordWhatsAppAttempt);
 router.get('/my-orders', authenticate, getMyOrders);
+router.get(
+  '/admin/all',
+  authenticate,
+  authorizeRoles(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.BRANCH_MANAGER),
+  getAllOrdersAdmin
+);
+router.get(
+  '/whatsapp-attempts',
+  authenticate,
+  authorizeRoles(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.BRANCH_MANAGER),
+  getWhatsAppAttempts
+);
 router.get(
   '/branch/:branchCode',
   authenticate,

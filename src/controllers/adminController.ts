@@ -1,5 +1,6 @@
 import { Response } from 'express';
-import { Order, OrderStatus, PaymentStatus } from '../models/Order.js';
+import { Order, OrderStatus, PaymentMethod, PaymentStatus } from '../models/Order.js';
+import { OrderAttempt } from '../models/OrderAttempt.js';
 import { Product } from '../models/Product.js';
 import { User, UserRole } from '../models/User.js';
 import { Branch } from '../models/Branch.js';
@@ -20,18 +21,27 @@ export const getDashboardOverview = async (req: AuthenticatedRequest, res: Respo
       totalCustomers,
       branches,
       recentOrders,
+      recentAttempts,
       bestSellers
     ] = await Promise.all([
       Order.aggregate([{ $group: { _id: '$orderStatus', count: { $sum: 1 } } }]),
       Order.countDocuments({ createdAt: { $gte: today } }),
       Order.aggregate([
-        { $match: { paymentStatus: PaymentStatus.PAID } },
+        {
+          $match: {
+            $or: [
+              { paymentStatus: PaymentStatus.PAID },
+              { paymentMethod: PaymentMethod.WHATSAPP, orderStatus: { $ne: OrderStatus.CANCELLED } }
+            ]
+          }
+        },
         { $group: { _id: '$branch.branchId', revenue: { $sum: '$totalAmount' }, orderCount: { $sum: 1 } } }
       ]),
       Product.countDocuments({ isActive: true }),
       User.countDocuments({ role: UserRole.CUSTOMER }),
       Branch.find({ isActive: true }).select('name branchCode city').lean(),
-      Order.find().select('-timeline -__v').sort({ createdAt: -1 }).limit(10).lean(),
+      Order.find().select('-timeline -__v').sort({ createdAt: -1 }).limit(50).lean(),
+      OrderAttempt.find().sort({ createdAt: -1 }).limit(50).lean(),
       Product.find({ isActive: true }).select('name slug basePrice images averageRating reviewCount').sort({ averageRating: -1, reviewCount: -1 }).limit(5).lean()
     ]);
 
@@ -48,12 +58,13 @@ export const getDashboardOverview = async (req: AuthenticatedRequest, res: Respo
     const deliveredOrders = statusCounts[OrderStatus.DELIVERED] || 0;
     const cancelledOrders = statusCounts[OrderStatus.CANCELLED] || 0;
 
-    const revenueMap = new Map(revenueByBranch.map((r) => [String(r._id), r]));
-    let totalRevenue = 0;
+    const revenueMap = new Map(revenueByBranch.map((r) => [String(r._id).toUpperCase(), r]));
+    const totalRevenue = revenueByBranch.reduce((sum, r) => sum + (r.revenue || 0), 0);
     const branchPerformance = branches.map((b) => {
-      const stats = revenueMap.get(b._id.toString());
+      const stats =
+        revenueMap.get(b._id.toString().toUpperCase()) ||
+        revenueMap.get(String(b.branchCode || '').toUpperCase());
       const rev = stats?.revenue || 0;
-      totalRevenue += rev;
       return {
         name: b.name,
         revenue: rev,
@@ -78,6 +89,7 @@ export const getDashboardOverview = async (req: AuthenticatedRequest, res: Respo
       },
       branchPerformance,
       recentOrders,
+      recentAttempts,
       bestSellers
     });
   } catch (error: any) {

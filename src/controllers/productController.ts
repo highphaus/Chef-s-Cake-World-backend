@@ -12,6 +12,22 @@ const resolveActiveProduct = async (slugOrId: string) => {
   return product;
 };
 
+const normalizePlumProduct = <T extends Record<string, any>>(prod: T): T => {
+  const catSlug = prod?.category?.slug || prod?.categorySlug;
+  const catName = String(prod?.category?.name || prod?.categoryName || '').toLowerCase();
+  if (catSlug === 'plum-cakes' || catName.includes('plum')) {
+    const allergens = Array.isArray(prod.allergens) ? [...prod.allergens] : [];
+    if (!allergens.includes('Egg')) allergens.push('Egg');
+    return {
+      ...prod,
+      egglessAvailable: false,
+      eggOptionAvailable: true,
+      allergens,
+    };
+  }
+  return prod;
+};
+
 export const getProducts = async (req: Request, res: Response): Promise<void> => {
   try {
     const {
@@ -116,7 +132,7 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
 
     res.status(200).json({
       success: true,
-      products,
+      products: products.map((p: any) => normalizePlumProduct(p)),
       pagination: {
         total: totalCount,
         page: pageNum,
@@ -156,8 +172,8 @@ export const getProductBySlug = async (req: Request, res: Response): Promise<voi
     res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
     res.status(200).json({
       success: true,
-      product,
-      relatedProducts
+      product: normalizePlumProduct(product),
+      relatedProducts: relatedProducts.map((p: any) => normalizePlumProduct(p))
     });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error fetching product' });
