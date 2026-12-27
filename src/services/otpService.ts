@@ -187,7 +187,12 @@ export const sendOtpViaGoogleScript = async (params: {
 
   const email = params.email.toLowerCase().trim();
   const name = (params.name || 'Customer').trim();
-  const actionLabel = params.purpose === 'login' ? 'Sign In' : 'Account Verification';
+  const actionLabel =
+    params.purpose === 'login'
+      ? 'Sign In'
+      : params.purpose === 'reset'
+      ? 'Password Reset'
+      : 'Account Verification';
   const subject = `Chef's Cake World - Your ${actionLabel} OTP (${params.otp})`;
   const message = `Hello ${name},\n\nYour One-Time Password (OTP) for ${actionLabel} at Chef's Cake World is: ${params.otp}\n\nThis code is valid for 10 minutes. Do not share it with anyone.\n\nWarm regards,\nChef's Cake World`;
 

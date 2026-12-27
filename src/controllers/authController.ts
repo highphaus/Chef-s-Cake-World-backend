@@ -31,7 +31,8 @@ const isValidEmail = (email: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.te
 export const sendOtp = async (req: Request, res: Response): Promise<void> => {
   try {
     const rawPurpose = String(req.body?.purpose || 'signup').toLowerCase().trim();
-    const purpose: OtpPurpose = rawPurpose === 'login' ? 'login' : 'signup';
+    const purpose: OtpPurpose =
+      rawPurpose === 'login' ? 'login' : rawPurpose === 'reset' ? 'reset' : 'signup';
     const rawIdentifier = String(req.body?.email || req.body?.emailOrPhone || '').trim();
     let targetEmail = rawIdentifier.toLowerCase();
     let recipientName = String(req.body?.name || '').trim();
@@ -43,7 +44,7 @@ export const sendOtp = async (req: Request, res: Response): Promise<void> => {
 
     const dbConnected = mongoose.connection.readyState === 1;
 
-    if (purpose === 'login') {
+    if (purpose === 'login' || purpose === 'reset') {
       if (dbConnected) {
         const user = await User.findOne(
           rawIdentifier.includes('@')
@@ -99,7 +100,8 @@ export const sendOtp = async (req: Request, res: Response): Promise<void> => {
 export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
   try {
     const rawPurpose = String(req.body?.purpose || 'signup').toLowerCase().trim();
-    const purpose: OtpPurpose = rawPurpose === 'login' ? 'login' : 'signup';
+    const purpose: OtpPurpose =
+      rawPurpose === 'login' ? 'login' : rawPurpose === 'reset' ? 'reset' : 'signup';
     const rawIdentifier = String(req.body?.email || req.body?.emailOrPhone || '').trim();
     const otp = String(req.body?.otp || '').trim();
 
@@ -111,7 +113,7 @@ export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
     let targetEmail = rawIdentifier.toLowerCase();
     const dbConnected = mongoose.connection.readyState === 1;
 
-    if (purpose === 'login' && !rawIdentifier.includes('@') && dbConnected) {
+    if ((purpose === 'login' || purpose === 'reset') && !rawIdentifier.includes('@') && dbConnected) {
       const lookup = await User.findOne({ phone: rawIdentifier });
       if (lookup) targetEmail = lookup.email;
     }
@@ -303,6 +305,59 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 export const logout = async (req: Request, res: Response): Promise<void> => {
   res.clearCookie('token');
   res.status(200).json({ success: true, message: 'Logged out successfully.' });
+};
+
+export const resetPassword = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const rawIdentifier = String(req.body?.email || req.body?.emailOrPhone || '').trim();
+    const otp = String(req.body?.otp || '').trim();
+    const newPassword = String(req.body?.newPassword || '');
+
+    if (!rawIdentifier || !/^\d{6}$/.test(otp)) {
+      res.status(400).json({ success: false, message: 'Please enter your email/phone and the 6-digit reset OTP.' });
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      res.status(400).json({ success: false, message: 'New password must be at least 6 characters long.' });
+      return;
+    }
+
+    if (mongoose.connection.readyState !== 1) {
+      res.status(503).json({ success: false, message: 'Database unavailable. Please try again shortly.' });
+      return;
+    }
+
+    const user = await User.findOne(
+      rawIdentifier.includes('@')
+        ? { email: rawIdentifier.toLowerCase() }
+        : { $or: [{ email: rawIdentifier.toLowerCase() }, { phone: rawIdentifier }] }
+    ).select('+password');
+
+    if (!user) {
+      res.status(404).json({ success: false, message: 'No account found with this email or phone.' });
+      return;
+    }
+
+    if (!user.isActive) {
+      res.status(403).json({ success: false, message: 'Your account is deactivated. Contact store support.' });
+      return;
+    }
+
+    await verifyStoredOtp(user.email, 'reset', otp);
+    user.password = newPassword;
+    await user.save();
+    await clearStoredOtp(user.email, 'reset');
+
+    res.status(200).json({
+      success: true,
+      message: 'Password reset successfully! You can now log in with your new password.',
+    });
+  } catch (error: any) {
+    const msg = error?.message || 'Could not reset password.';
+    const status = /invalid otp|expired|too many/i.test(msg) ? 400 : 500;
+    res.status(status).json({ success: false, message: msg });
+  }
 };
 
 export const getMe = async (req: AuthenticatedRequest, res: Response): Promise<void> => {

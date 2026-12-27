@@ -1,6 +1,6 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
-export type OtpPurpose = 'signup' | 'login';
+export type OtpPurpose = 'signup' | 'login' | 'reset';
 
 export interface IOtpVerificationDocument extends Document {
   email: string;
@@ -16,7 +16,7 @@ export interface IOtpVerificationDocument extends Document {
 const otpVerificationSchema = new Schema<IOtpVerificationDocument>(
   {
     email: { type: String, required: true, lowercase: true, trim: true, index: true },
-    purpose: { type: String, enum: ['signup', 'login'], required: true, default: 'signup' },
+    purpose: { type: String, enum: ['signup', 'login', 'reset'], required: true, default: 'signup' },
     otpHash: { type: String, required: true },
     attempts: { type: Number, default: 0 },
     verified: { type: Boolean, default: false },
