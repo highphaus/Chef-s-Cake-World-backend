@@ -158,6 +158,7 @@ export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
           role: user.role,
           branchId: user.branchId,
           branchCode: user.branchCode,
+          permissions: user.permissions || [],
         },
       });
       return;
@@ -294,7 +295,8 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         phone: user.phone,
         role: user.role,
         branchId: user.branchId,
-        branchCode: user.branchCode
+        branchCode: user.branchCode,
+        permissions: user.permissions || [],
       }
     });
   } catch (error: any) {
@@ -375,7 +377,8 @@ export const getMe = async (req: AuthenticatedRequest, res: Response): Promise<v
       phone: req.user.phone,
       role: req.user.role,
       branchId: req.user.branchId,
-      branchCode: req.user.branchCode
+      branchCode: req.user.branchCode,
+      permissions: req.user.permissions || []
     }
   });
 };

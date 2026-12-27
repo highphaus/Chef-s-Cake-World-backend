@@ -10,6 +10,16 @@ export enum UserRole {
   CUSTOMER = 'CUSTOMER'
 }
 
+export const ADMIN_PERMISSION_KEYS = [
+  'manage_orders',
+  'delete_orders',
+  'manage_products',
+  'manage_branches',
+  'manage_custom_cakes',
+  'assign_store_admins',
+  'manage_settings',
+] as const;
+
 export interface IUserDocument extends Document {
   name: string;
   email: string;
@@ -18,6 +28,7 @@ export interface IUserDocument extends Document {
   role: UserRole;
   branchId?: mongoose.Types.ObjectId;
   branchCode?: string;
+  permissions?: string[];
   isActive: boolean;
   addresses?: mongoose.Types.ObjectId[];
   comparePassword(enteredPassword: string): Promise<boolean>;
@@ -39,6 +50,7 @@ const userSchema = new Schema<IUserDocument>(
     },
     branchId: { type: Schema.Types.ObjectId, ref: 'Branch', default: null },
     branchCode: { type: String, uppercase: true, trim: true, default: null },
+    permissions: { type: [String], default: [] },
     isActive: { type: Boolean, default: true }
   },
   { timestamps: true }
