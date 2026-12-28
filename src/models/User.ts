@@ -20,6 +20,21 @@ export const ADMIN_PERMISSION_KEYS = [
   'manage_settings',
 ] as const;
 
+export interface ISavedAddress {
+  _id?: mongoose.Types.ObjectId;
+  label?: string;
+  fullName: string;
+  phone: string;
+  house: string;
+  street: string;
+  area?: string;
+  city?: string;
+  state?: string;
+  pincode: string;
+  landmark?: string;
+  isDefault: boolean;
+}
+
 export interface IUserDocument extends Document {
   name: string;
   email: string;
@@ -30,11 +45,29 @@ export interface IUserDocument extends Document {
   branchCode?: string;
   permissions?: string[];
   isActive: boolean;
+  savedAddresses: ISavedAddress[];
   addresses?: mongoose.Types.ObjectId[];
   comparePassword(enteredPassword: string): Promise<boolean>;
   createdAt: Date;
   updatedAt: Date;
 }
+
+const savedAddressSchema = new Schema<ISavedAddress>(
+  {
+    label: { type: String, trim: true, default: 'Home' },
+    fullName: { type: String, required: true, trim: true },
+    phone: { type: String, required: true, trim: true },
+    house: { type: String, required: true, trim: true },
+    street: { type: String, required: true, trim: true },
+    area: { type: String, trim: true, default: '' },
+    city: { type: String, trim: true, default: '' },
+    state: { type: String, trim: true, default: 'Kerala' },
+    pincode: { type: String, required: true, trim: true },
+    landmark: { type: String, trim: true, default: '' },
+    isDefault: { type: Boolean, default: false },
+  },
+  { _id: true }
+);
 
 const userSchema = new Schema<IUserDocument>(
   {
@@ -51,7 +84,8 @@ const userSchema = new Schema<IUserDocument>(
     branchId: { type: Schema.Types.ObjectId, ref: 'Branch', default: null },
     branchCode: { type: String, uppercase: true, trim: true, default: null },
     permissions: { type: [String], default: [] },
-    isActive: { type: Boolean, default: true }
+    isActive: { type: Boolean, default: true },
+    savedAddresses: { type: [savedAddressSchema], default: [] }
   },
   { timestamps: true }
 );
