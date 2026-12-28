@@ -176,7 +176,9 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
         resolvedSlug = excelProd.slug;
         verifiedUnitPrice = getExcelPriceForWeight(excelProd, weight);
       } else if (isCustomOrAddon || Number(item.unitPrice) > 0) {
-        verifiedUnitPrice = Math.max(1, Math.round(Number(item.unitPrice) || 0));
+        const isCustomCake = pid.startsWith('custom-cake') || slug === 'custom-cake';
+        const rounded = Math.round(Number(item.unitPrice) || 0);
+        verifiedUnitPrice = isCustomCake ? Math.max(0, rounded) : Math.max(1, rounded);
       } else {
         res.status(400).json({ success: false, message: `Product "${item.productName || 'cake'}" is unavailable.` });
         return;
