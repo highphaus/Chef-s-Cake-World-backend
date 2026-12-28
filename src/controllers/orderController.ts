@@ -538,6 +538,42 @@ export const deleteWhatsAppAttemptAdmin = async (req: AuthenticatedRequest, res:
   }
 };
 
+export const getOrderItemImage = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { id, index } = req.params;
+    const idx = Math.max(0, Number(index) || 0);
+    const orFilters: any[] = [{ orderNumber: id }];
+    if (mongoose.Types.ObjectId.isValid(id)) {
+      orFilters.push({ _id: id });
+    }
+    const order = await Order.findOne({ $or: orFilters }).select('items').lean();
+    const imgSrc = order?.items?.[idx]?.productImage;
+    if (!imgSrc) {
+      res.status(404).send('Image not found');
+      return;
+    }
+    if (imgSrc.startsWith('http://') || imgSrc.startsWith('https://')) {
+      res.redirect(302, imgSrc);
+      return;
+    }
+    const match = imgSrc.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+    if (!match) {
+      if (imgSrc.startsWith('/')) {
+        res.redirect(302, imgSrc);
+        return;
+      }
+      res.status(404).send('Unsupported image format');
+      return;
+    }
+    const buffer = Buffer.from(match[2], 'base64');
+    res.setHeader('Content-Type', match[1]);
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.send(buffer);
+  } catch {
+    res.status(500).send('Could not load order image');
+  }
+};
+
 export const getBranchOrders = async (req: Request, res: Response): Promise<void> => {
   try {
     const branchKey = String(req.params.branchCode || '').trim();

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import {
   getDashboardOverview,
   getCustomers,
+  getPublicSiteSettings,
   getStoreSettings,
   updateStoreSettings,
   getAuditLogs,
@@ -15,6 +16,8 @@ import { authorizeRoles } from '../middleware/rbacMiddleware.js';
 import { UserRole } from '../models/User.js';
 
 const router = Router();
+
+router.get('/public-settings', getPublicSiteSettings);
 
 router.use(authenticate);
 router.use(authorizeRoles(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.BRANCH_MANAGER));

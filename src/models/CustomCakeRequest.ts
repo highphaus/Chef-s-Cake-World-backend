@@ -25,7 +25,7 @@ export interface ICustomCakeRequestDocument extends Document {
   deliveryDate: string;
   deliveryLocation: string;
   pincode: string;
-  preferredBranchId?: mongoose.Types.ObjectId;
+  preferredBranchId?: mongoose.Types.ObjectId | string | null;
   status: CustomCakeStatus;
   quotationAmount?: number;
   quotationNotes?: string;
@@ -52,7 +52,7 @@ const customCakeRequestSchema = new Schema<ICustomCakeRequestDocument>(
     deliveryDate: { type: String, required: true },
     deliveryLocation: { type: String, required: true },
     pincode: { type: String, required: true },
-    preferredBranchId: { type: Schema.Types.ObjectId, ref: 'Branch', default: null },
+    preferredBranchId: { type: Schema.Types.Mixed, default: null },
     status: {
       type: String,
       enum: Object.values(CustomCakeStatus),

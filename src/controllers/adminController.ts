@@ -111,6 +111,64 @@ export const getCustomers = async (req: AuthenticatedRequest, res: Response): Pr
   }
 };
 
+const isCustomCakeEffectiveVisible = (settings: {
+  customCakeEnabled?: boolean;
+  customCakeSchedule?: {
+    enabled?: boolean;
+    seasonName?: string;
+    hiddenFrom?: string;
+    hiddenUntil?: string;
+  };
+} | null): boolean => {
+  if (!settings) return true;
+  if (settings.customCakeEnabled === false) return false;
+  const sched = settings.customCakeSchedule;
+  if (!sched?.enabled || !sched.hiddenUntil) return true;
+
+  const untilMs = new Date(`${sched.hiddenUntil}T23:59:59.999+05:30`).getTime();
+  if (Number.isNaN(untilMs)) return true;
+
+  const fromMs = sched.hiddenFrom
+    ? new Date(`${sched.hiddenFrom}T00:00:00+05:30`).getTime()
+    : 0;
+  if (Number.isNaN(fromMs) || fromMs > untilMs) return true;
+
+  const nowMs = Date.now();
+  return !(nowMs >= fromMs && nowMs <= untilMs);
+};
+
+export const getPublicSiteSettings = async (_req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const settings = await Settings.findOne()
+      .select('customCakeEnabled customCakeSchedule')
+      .lean();
+    const schedule = {
+      enabled: Boolean(settings?.customCakeSchedule?.enabled),
+      seasonName: settings?.customCakeSchedule?.seasonName || '',
+      hiddenFrom: settings?.customCakeSchedule?.hiddenFrom || '',
+      hiddenUntil: settings?.customCakeSchedule?.hiddenUntil || '',
+    };
+    const customCakeEnabled = settings?.customCakeEnabled !== false;
+    res.set('Cache-Control', 'no-store');
+    res.status(200).json({
+      success: true,
+      customCakeEnabled,
+      customCakeSchedule: schedule,
+      effectiveCustomCakeVisible: isCustomCakeEffectiveVisible({
+        customCakeEnabled,
+        customCakeSchedule: schedule,
+      }),
+    });
+  } catch {
+    res.status(200).json({
+      success: true,
+      customCakeEnabled: true,
+      customCakeSchedule: { enabled: false, seasonName: '', hiddenFrom: '', hiddenUntil: '' },
+      effectiveCustomCakeVisible: true,
+    });
+  }
+};
+
 export const getStoreSettings = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {
     let settings = await Settings.findOne();

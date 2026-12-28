@@ -1,5 +1,12 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
+export interface ICustomCakeSchedule {
+  enabled: boolean;
+  seasonName?: string;
+  hiddenFrom?: string;
+  hiddenUntil?: string;
+}
+
 export interface ISettingsDocument extends Document {
   businessName: string;
   tagline: string;
@@ -22,6 +29,8 @@ export interface ISettingsDocument extends Document {
   taxRatePercent: number;
   codEnabled: boolean;
   deliveryEnabled: boolean;
+  customCakeEnabled: boolean;
+  customCakeSchedule: ICustomCakeSchedule;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -48,7 +57,14 @@ const settingsSchema = new Schema<ISettingsDocument>(
     },
     taxRatePercent: { type: Number, default: 0 },
     codEnabled: { type: Boolean, default: true },
-    deliveryEnabled: { type: Boolean, default: true }
+    deliveryEnabled: { type: Boolean, default: true },
+    customCakeEnabled: { type: Boolean, default: true },
+    customCakeSchedule: {
+      enabled: { type: Boolean, default: false },
+      seasonName: { type: String, default: '' },
+      hiddenFrom: { type: String, default: '' },
+      hiddenUntil: { type: String, default: '' },
+    },
   },
   { timestamps: true }
 );

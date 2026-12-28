@@ -7,6 +7,7 @@ import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
 export const submitCustomCakeRequest = async (req: Request, res: Response): Promise<void> => {
   try {
     const {
+      requestNumber: requestedNumber,
       customerName,
       mobile,
       email,
@@ -29,7 +30,17 @@ export const submitCustomCakeRequest = async (req: Request, res: Response): Prom
       return;
     }
 
-    const requestNumber = `CCW-CUST-${Date.now().toString().slice(-6)}`;
+    const cleanedReqNum =
+      typeof requestedNumber === 'string' && /^CCW-CUST-[A-Za-z0-9_-]{3,}$/.test(requestedNumber.trim())
+        ? requestedNumber.trim()
+        : '';
+    const existingReq = cleanedReqNum
+      ? await CustomCakeRequest.exists({ requestNumber: cleanedReqNum })
+      : null;
+    const requestNumber =
+      cleanedReqNum && !existingReq
+        ? cleanedReqNum
+        : `CCW-CUST-${Date.now().toString().slice(-6)}`;
 
     const customRequest = await CustomCakeRequest.create({
       requestNumber,
@@ -140,6 +151,53 @@ export const respondToQuotation = async (req: Request, res: Response): Promise<v
     }
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error responding to quote' });
+  }
+};
+
+export const getPublicCustomCakeByNumber = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { requestNumber } = req.params;
+    const doc = await CustomCakeRequest.findOne({ requestNumber: String(requestNumber || '').trim() })
+      .select('requestNumber customerName occasion flavour weight shape theme isEggless cakeDesignDescription referenceImages deliveryDate deliveryLocation pincode status createdAt')
+      .lean();
+    if (!doc) {
+      res.status(404).json({ success: false, message: 'Custom cake inquiry not found.' });
+      return;
+    }
+    res.set('Cache-Control', 'public, max-age=60');
+    res.status(200).json({ success: true, customRequest: doc });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error loading custom cake inquiry' });
+  }
+};
+
+export const getPublicCustomCakeImage = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { requestNumber, index } = req.params;
+    const idx = Math.max(0, Number(index) || 0);
+    const doc = await CustomCakeRequest.findOne({ requestNumber: String(requestNumber || '').trim() })
+      .select('referenceImages')
+      .lean();
+    const imgSrc = doc?.referenceImages?.[idx];
+    if (!imgSrc) {
+      res.status(404).send('Image not found');
+      return;
+    }
+    if (imgSrc.startsWith('http://') || imgSrc.startsWith('https://')) {
+      res.redirect(302, imgSrc);
+      return;
+    }
+    const match = imgSrc.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+    if (!match) {
+      res.status(404).send('Unsupported image format');
+      return;
+    }
+    const buffer = Buffer.from(match[2], 'base64');
+    res.setHeader('Content-Type', match[1]);
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.send(buffer);
+  } catch {
+    res.status(500).send('Could not load image');
   }
 };
 

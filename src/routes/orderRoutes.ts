@@ -10,7 +10,8 @@ import {
   getBranchOrders,
   getAllOrdersAdmin,
   recordWhatsAppAttempt,
-  getWhatsAppAttempts
+  getWhatsAppAttempts,
+  getOrderItemImage
 } from '../controllers/orderController.js';
 import { authenticate, optionalAuthenticate } from '../middleware/authMiddleware.js';
 import { authorizeRoles } from '../middleware/rbacMiddleware.js';
@@ -50,6 +51,7 @@ router.get(
   ),
   getBranchOrders
 );
+router.get('/:id/item-image/:index', getOrderItemImage);
 router.get('/:id', getOrderById);
 router.put(
   '/:id',
