@@ -297,6 +297,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         branchId: user.branchId,
         branchCode: user.branchCode,
         permissions: user.permissions || [],
+        savedAddresses: user.savedAddresses || [],
       }
     });
   } catch (error: any) {
@@ -378,8 +379,189 @@ export const getMe = async (req: AuthenticatedRequest, res: Response): Promise<v
       role: req.user.role,
       branchId: req.user.branchId,
       branchCode: req.user.branchCode,
-      permissions: req.user.permissions || []
+      permissions: req.user.permissions || [],
+      savedAddresses: req.user.savedAddresses || [],
     }
   });
+};
+
+export const getSavedAddresses = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, message: 'Not authenticated.' });
+      return;
+    }
+    const userDoc = await User.findById(req.user._id).select('savedAddresses').lean();
+    res.status(200).json({
+      success: true,
+      addresses: userDoc?.savedAddresses || [],
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error loading saved addresses.' });
+  }
+};
+
+export const saveUserAddress = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, message: 'Not authenticated.' });
+      return;
+    }
+    const body = req.body || {};
+    const pincode = String(body.pincode || '').replace(/\D/g, '').trim();
+    const house = String(body.house || '').trim();
+    const street = String(body.street || '').trim();
+
+    if (!house || !street || pincode.length !== 6) {
+      res.status(400).json({
+        success: false,
+        message: 'House/Flat, Street/Road, and a valid 6-digit PIN code are required.',
+      });
+      return;
+    }
+
+    const userDoc = await User.findById(req.user._id);
+    if (!userDoc) {
+      res.status(404).json({ success: false, message: 'User not found.' });
+      return;
+    }
+
+    const addressList = Array.isArray(userDoc.savedAddresses) ? userDoc.savedAddresses : [];
+    const requestedDefault = body.isDefault === true || addressList.length === 0;
+    const label = String(body.label || 'Home').trim() || 'Home';
+    const fullName = String(body.fullName || userDoc.name || '').trim();
+    const phone = String(body.phone || userDoc.phone || '').trim();
+    const area = String(body.area || '').trim();
+    const city = String(body.city || '').trim();
+    const state = String(body.state || 'Kerala').trim();
+    const landmark = String(body.landmark || '').trim();
+
+    const targetId = String(body.addressId || body._id || '').trim();
+    const existingIdx = targetId
+      ? addressList.findIndex((a: any) => String(a._id) === targetId)
+      : addressList.findIndex(
+          (a: any) =>
+            String(a.house || '').toLowerCase() === house.toLowerCase() &&
+            String(a.street || '').toLowerCase() === street.toLowerCase() &&
+            String(a.pincode || '') === pincode
+        );
+
+    if (requestedDefault) {
+      for (const item of addressList) {
+        item.isDefault = false;
+      }
+    }
+
+    if (existingIdx > -1) {
+      const target = addressList[existingIdx];
+      target.label = label;
+      target.fullName = fullName;
+      target.phone = phone;
+      target.house = house;
+      target.street = street;
+      target.area = area;
+      target.city = city;
+      target.state = state;
+      target.pincode = pincode;
+      target.landmark = landmark;
+      if (requestedDefault) target.isDefault = true;
+    } else {
+      addressList.unshift({
+        label,
+        fullName,
+        phone,
+        house,
+        street,
+        area,
+        city,
+        state,
+        pincode,
+        landmark,
+        isDefault: requestedDefault,
+      } as any);
+    }
+
+    if (!addressList.some((a) => a.isDefault) && addressList.length > 0) {
+      addressList[0].isDefault = true;
+    }
+
+    userDoc.savedAddresses = addressList.slice(0, 10);
+    await userDoc.save();
+
+    res.status(200).json({
+      success: true,
+      message: 'Address saved successfully.',
+      addresses: userDoc.savedAddresses,
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Could not save address.' });
+  }
+};
+
+export const setDefaultUserAddress = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, message: 'Not authenticated.' });
+      return;
+    }
+    const { addressId } = req.params;
+    const userDoc = await User.findById(req.user._id);
+    if (!userDoc) {
+      res.status(404).json({ success: false, message: 'User not found.' });
+      return;
+    }
+
+    let matched = false;
+    for (const addr of userDoc.savedAddresses) {
+      const isMatch = String((addr as any)._id) === String(addressId);
+      addr.isDefault = isMatch;
+      if (isMatch) matched = true;
+    }
+
+    if (!matched) {
+      res.status(404).json({ success: false, message: 'Saved address not found.' });
+      return;
+    }
+
+    await userDoc.save();
+    res.status(200).json({
+      success: true,
+      message: 'Default delivery address updated.',
+      addresses: userDoc.savedAddresses,
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Could not set default address.' });
+  }
+};
+
+export const deleteUserAddress = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, message: 'Not authenticated.' });
+      return;
+    }
+    const { addressId } = req.params;
+    const userDoc = await User.findById(req.user._id);
+    if (!userDoc) {
+      res.status(404).json({ success: false, message: 'User not found.' });
+      return;
+    }
+
+    userDoc.savedAddresses = userDoc.savedAddresses.filter(
+      (addr: any) => String(addr._id) !== String(addressId)
+    );
+    if (!userDoc.savedAddresses.some((a) => a.isDefault) && userDoc.savedAddresses.length > 0) {
+      userDoc.savedAddresses[0].isDefault = true;
+    }
+    await userDoc.save();
+
+    res.status(200).json({
+      success: true,
+      message: 'Saved address removed.',
+      addresses: userDoc.savedAddresses,
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Could not delete address.' });
+  }
 };
 

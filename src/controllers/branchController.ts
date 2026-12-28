@@ -3,10 +3,35 @@ import { Branch } from '../models/Branch.js';
 import { BranchInventory } from '../models/BranchInventory.js';
 import { resolveBranchByPincode } from '../services/branchLocator.js';
 
+const normalizeBranchText = (val: unknown): string =>
+  typeof val === 'string' ? val.replace(/attingal/gi, 'Alamcode') : '';
+
+const sanitizeBranchDoc = <T extends Record<string, any>>(branch: T): T => {
+  if (!branch) return branch;
+  const isKl07 = String(branch.branchCode || '').toUpperCase() === 'CCW-KL-07';
+  const hasAttingal =
+    /attingal/i.test(String(branch.name || '')) ||
+    /attingal/i.test(String(branch.city || '')) ||
+    /attingal/i.test(String(branch.address || ''));
+  if (!isKl07 && !hasAttingal) return branch;
+
+  return {
+    ...branch,
+    name: isKl07 ? "Chef's Cake World, Alamcode" : normalizeBranchText(branch.name),
+    city: isKl07 ? 'Alamcode' : normalizeBranchText(branch.city),
+    address: normalizeBranchText(branch.address),
+    image:
+      branch.image && !/attingal/i.test(String(branch.image))
+        ? branch.image
+        : '/Branches/Alamcode.webp',
+  };
+};
+
 export const getBranches = async (req: Request, res: Response): Promise<void> => {
   try {
     const filter = req.query.includeInactive === 'true' ? {} : { isActive: true };
-    const branches = await Branch.find(filter).select('-__v').sort({ branchCode: 1 }).lean();
+    const rawBranches = await Branch.find(filter).select('-__v').sort({ branchCode: 1 }).lean();
+    const branches = rawBranches.map((b) => sanitizeBranchDoc(b));
     if (req.query.includeInactive !== 'true') {
       res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
     } else {
@@ -30,26 +55,34 @@ export const checkPincodeAvailability = async (req: Request, res: Response): Pro
     const result = await resolveBranchByPincode(String(pincode), coordinates);
 
     if (!result.isServiceable || !result.selectedBranch) {
+      const pickupRaw = await Branch.find({ isActive: true }).select('name address city phone openingHours branchCode').lean();
       res.status(200).json({
         success: true,
         isServiceable: false,
         message: `Currently we do not deliver directly to PIN code ${pincode}. However, self-pickup is available from all our branches!`,
-        availableBranchesForPickup: await Branch.find({ isActive: true }).select('name address city phone openingHours')
+        availableBranchesForPickup: pickupRaw.map((b) => sanitizeBranchDoc(b))
       });
       return;
     }
 
+    const cleanSelected = sanitizeBranchDoc(
+      typeof (result.selectedBranch as any).toObject === 'function'
+        ? (result.selectedBranch as any).toObject()
+        : result.selectedBranch
+    );
+
     res.status(200).json({
       success: true,
       isServiceable: true,
-      message: `Great news! We deliver to ${pincode} from our ${result.selectedBranch.name}.`,
+      message: `Great news! We deliver to ${pincode} from our ${cleanSelected.name}.`,
       branch: {
-        id: result.selectedBranch._id,
-        name: result.selectedBranch.name,
-        address: result.selectedBranch.address,
-        phone: result.selectedBranch.phone,
-        city: result.selectedBranch.city,
-        openingHours: result.selectedBranch.openingHours
+        id: cleanSelected._id,
+        branchCode: cleanSelected.branchCode,
+        name: cleanSelected.name,
+        address: cleanSelected.address,
+        phone: cleanSelected.phone,
+        city: cleanSelected.city,
+        openingHours: cleanSelected.openingHours
       },
       deliveryFee: result.deliveryFee,
       minOrderValue: result.minOrderValue,
