@@ -4,7 +4,6 @@ import { User, UserRole } from '../models/User.js';
 import { Branch } from '../models/Branch.js';
 import { Category } from '../models/Category.js';
 import { Product } from '../models/Product.js';
-import { Coupon } from '../models/Coupon.js';
 import { Settings } from '../models/Settings.js';
 import { EXCEL_SEED_PRODUCTS } from './excelSeedProducts.js';
 
@@ -36,7 +35,7 @@ export const seedDatabase = async () => {
         },
         announcementBar: {
           enabled: true,
-          text: 'Special Celebration Offer: Get 10% OFF on all Birthday & Custom Designer Cakes! Use code: CHEF10',
+          text: 'Handcrafted Artisan Cakes — 2-Hour Express & Midnight Delivery Across Kerala',
           link: '/cakes'
         },
         taxRatePercent: 0,
@@ -401,45 +400,6 @@ export const seedDatabase = async () => {
       );
     }
     console.log('[Seed] Excel Master Products upserted:', EXCEL_SEED_PRODUCTS.length);
-
-    // 6. Promotional Coupons
-    const couponsData = [
-      {
-        code: 'CHEF10',
-        discountType: 'PERCENTAGE',
-        discountValue: 10,
-        minOrderValue: 499,
-        maxDiscount: 200,
-        expiryDate: new Date('2028-12-31'),
-        usageLimit: 1000,
-        isActive: true
-      },
-      {
-        code: 'WELCOME50',
-        discountType: 'FLAT',
-        discountValue: 50,
-        minOrderValue: 499,
-        maxDiscount: 50,
-        expiryDate: new Date('2028-12-31'),
-        usageLimit: 500,
-        isActive: true
-      },
-      {
-        code: 'SWEET15',
-        discountType: 'PERCENTAGE',
-        discountValue: 15,
-        minOrderValue: 999,
-        maxDiscount: 350,
-        expiryDate: new Date('2028-12-31'),
-        usageLimit: 250,
-        isActive: true
-      }
-    ];
-
-    for (const cp of couponsData) {
-      await Coupon.findOneAndUpdate({ code: cp.code }, cp, { upsert: true, new: true });
-    }
-    console.log('[Seed] Coupons upserted');
 
     console.log('[Seed] Seeding completed successfully!');
   } catch (error) {

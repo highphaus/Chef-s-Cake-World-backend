@@ -52,7 +52,7 @@ const settingsSchema = new Schema<ISettingsDocument>(
     },
     announcementBar: {
       enabled: { type: Boolean, default: true },
-      text: { type: String, default: 'Special Celebration Offer: Get 10% OFF on all Birthday & Custom Designer Cakes! Use code: CHEF10' },
+      text: { type: String, default: 'Handcrafted Artisan Cakes — 2-Hour Express & Midnight Delivery Across Kerala' },
       link: { type: String, default: '/cakes' }
     },
     taxRatePercent: { type: Number, default: 0 },

@@ -12,14 +12,6 @@ import { dispatchOrderCreatedNotifications, dispatchOrderStatusChangeNotificatio
 import { calculateVariantPrice } from './cartController.js';
 import { EXCEL_SEED_PRODUCTS } from '../seed/excelSeedProducts.js';
 
-const COUPON_RULES: Record<string, { type: 'percent' | 'flat'; value: number; minSubtotal: number }> = {
-  WELCOME10: { type: 'percent', value: 10, minSubtotal: 0 },
-  CHEF10: { type: 'percent', value: 10, minSubtotal: 0 },
-  CHEF15: { type: 'percent', value: 15, minSubtotal: 500 },
-  CAKE15: { type: 'percent', value: 15, minSubtotal: 500 },
-  SWEET100: { type: 'flat', value: 100, minSubtotal: 500 },
-};
-
 const getExcelPriceForWeight = (excelItem: (typeof EXCEL_SEED_PRODUCTS)[number], weight: string): number => {
   const wp = excelItem.weightPrices || {};
   if (typeof wp[weight] === 'number' && wp[weight] > 0) return wp[weight];
@@ -45,7 +37,6 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       deliverySlot,
       paymentMethod = PaymentMethod.WHATSAPP,
       items,
-      couponCode,
       orderNotes,
       selectedBranchId,
       branchInfo,
@@ -205,21 +196,11 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       });
     }
 
-    // No GST or delivery surcharge applied
+    // No GST, delivery fee, coupon, or offer discount applied
     const tax = 0;
-    const cleanCoupon = String(couponCode || '').trim().toUpperCase();
-    const couponRule = COUPON_RULES[cleanCoupon];
-    let discount = 0;
-    if (couponRule && calculatedSubtotal >= couponRule.minSubtotal) {
-      discount =
-        couponRule.type === 'percent'
-          ? Math.round((calculatedSubtotal * couponRule.value) / 100)
-          : couponRule.value;
-      discount = Math.min(calculatedSubtotal, discount);
-    } else if (req.body.discount) {
-      discount = Math.min(calculatedSubtotal, Math.max(0, Number(req.body.discount) || 0));
-    }
-    const totalAmount = Math.max(0, calculatedSubtotal - discount);
+    const cleanCoupon = '';
+    const discount = 0;
+    const totalAmount = Math.max(0, calculatedSubtotal);
 
     // Unique order number: honor client-supplied CCW-... reference if unused, else generate
     const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
@@ -559,7 +540,8 @@ export const getOrderItemImage = async (req: Request, res: Response): Promise<vo
     const match = imgSrc.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
     if (!match) {
       if (imgSrc.startsWith('/')) {
-        res.redirect(302, imgSrc);
+        const frontendBase = (process.env.FRONTEND_URL || 'https://www.chefscakeworld.com').replace(/\/+$/, '');
+        res.redirect(302, encodeURI(`${frontendBase}${imgSrc}`));
         return;
       }
       res.status(404).send('Unsupported image format');

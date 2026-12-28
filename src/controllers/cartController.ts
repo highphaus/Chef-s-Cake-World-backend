@@ -2,7 +2,6 @@ import { Response } from 'express';
 import mongoose from 'mongoose';
 import { Cart } from '../models/Cart.js';
 import { Product } from '../models/Product.js';
-import { Coupon } from '../models/Coupon.js';
 import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
 
 // Weight price multiplier logic
@@ -20,11 +19,9 @@ const recalculateCartTotals = (cart: any) => {
   cart.subtotal = cart.items.reduce((sum: number, item: any) => sum + item.unitPrice * item.quantity, 0);
   cart.tax = 0;
   cart.deliveryFee = 0;
-
-  // discount
-  const discount = Math.min(cart.subtotal, cart.discount || 0);
-
-  cart.totalAmount = Math.max(0, cart.subtotal - discount);
+  cart.discount = 0;
+  cart.couponCode = '';
+  cart.totalAmount = Math.max(0, cart.subtotal);
 };
 
 export const getCart = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
@@ -207,59 +204,10 @@ export const removeCartItem = async (req: AuthenticatedRequest, res: Response): 
   }
 };
 
-export const applyCoupon = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
-  try {
-    const userId = req.user?._id;
-    const guestId = (req.headers['x-guest-id'] as string) || req.body.guestId;
-    const { code } = req.body;
-
-    if (!code) {
-      res.status(400).json({ success: false, message: 'Please provide a promo code.' });
-      return;
-    }
-
-    const coupon = await Coupon.findOne({ code: code.toUpperCase().trim(), isActive: true });
-    if (!coupon || new Date(coupon.expiryDate) < new Date()) {
-      res.status(400).json({ success: false, message: 'Invalid or expired promotional code.' });
-      return;
-    }
-
-    const cart = userId ? await Cart.findOne({ userId }) : await Cart.findOne({ guestId });
-    if (!cart || cart.items.length === 0) {
-      res.status(400).json({ success: false, message: 'Cart is empty.' });
-      return;
-    }
-
-    if (cart.subtotal < coupon.minOrderValue) {
-      res.status(400).json({
-        success: false,
-        message: `This coupon requires a minimum cake order of ₹${coupon.minOrderValue}.`
-      });
-      return;
-    }
-
-    let discount = 0;
-    if (coupon.discountType === 'PERCENTAGE') {
-      discount = Math.round((cart.subtotal * coupon.discountValue) / 100);
-      if (coupon.maxDiscount && coupon.maxDiscount > 0) {
-        discount = Math.min(discount, coupon.maxDiscount);
-      }
-    } else {
-      discount = coupon.discountValue;
-    }
-
-    cart.discount = discount;
-    cart.couponCode = coupon.code;
-    recalculateCartTotals(cart);
-    await cart.save();
-
-    res.status(200).json({
-      success: true,
-      message: `Coupon "${coupon.code}" applied! You saved ₹${discount}.`,
-      cart
-    });
-  } catch (error: any) {
-    res.status(500).json({ success: false, message: error.message || 'Error applying coupon' });
-  }
+export const applyCoupon = async (_req: AuthenticatedRequest, res: Response): Promise<void> => {
+  res.status(400).json({
+    success: false,
+    message: 'Coupons and promotional offer discounts are disabled.',
+  });
 };
 

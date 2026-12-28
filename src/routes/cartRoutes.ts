@@ -3,8 +3,7 @@ import {
   getCart,
   addToCart,
   updateCartItem,
-  removeCartItem,
-  applyCoupon
+  removeCartItem
 } from '../controllers/cartController.js';
 import { optionalAuthenticate } from '../middleware/authMiddleware.js';
 
@@ -16,7 +15,6 @@ router.get('/', getCart);
 router.post('/items', addToCart);
 router.patch('/items/:itemId', updateCartItem);
 router.delete('/items/:itemId', removeCartItem);
-router.post('/apply-coupon', applyCoupon);
 
 export default router;
 
