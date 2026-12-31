@@ -63,33 +63,23 @@ export function getEgglessMenuPricing(
   return EGGLESS_MENU_PRICES[normalizedName] || null;
 }
 
+const EGGLESS_SHARED_IMAGES: Record<string, string> = {
+  'eggless-white-forest': '/Cakes/White Forest.webp',
+  'eggless-black-forest': '/Cakes/black forest.webp',
+  'eggless-fruit-flavour-cake': '/Cakes/Mango.webp',
+  'eggless-milky-nut-cake': '/Cakes/12.webp',
+  'eggless-mexican-coffee': '/Cakes/Mexican coffee.webp',
+  'eggless-tender-coconut-cake': '/Cakes/WhatsApp Image 2026-12-23 at 9.29.50 PM.webp',
+  'eggless-milk-belgium': '/Cakes/WhatsApp Image 2026-12-23 at 4.25.44 PM.webp',
+  'eggless-chocolate-dutch-truffle': '/Cakes/10.jpg.webp',
+  'eggless-rich-almond': '/Cakes/WhatsApp Image 2026-12-23 at 4.25.45 PM.webp',
+};
+
 export function normalizeProductEggless<T extends Record<string, any>>(prod: T): T {
   const catSlug = String(prod?.category?.slug || prod?.categorySlug || '').toLowerCase();
   const catName = String(prod?.category?.name || prod?.categoryName || '').toLowerCase();
   const combinedCat = `${catSlug} ${catName}`;
-  const isPlum = combinedCat.includes('plum');
   const isDedicatedEggless = combinedCat.includes('eggless');
-
-  if (isPlum) {
-    const allergens = Array.isArray(prod.allergens) ? [...prod.allergens] : [];
-    if (!allergens.includes('Egg')) allergens.push('Egg');
-    return {
-      ...prod,
-      egglessAvailable: false,
-      eggOptionAvailable: true,
-      allergens,
-    };
-  }
-
-  const menuPrice = getEgglessMenuPricing(
-    catSlug || catName,
-    String(prod?.name || ''),
-    prod?.itemType
-  );
-  const hasEggless = isDedicatedEggless || Boolean(menuPrice);
-  const egglessWeightPrices = menuPrice
-    ? { '500g': menuPrice.p500, '1 kg': menuPrice.p1k }
-    : prod.weightPrices;
 
   const nextFlavours =
     isDedicatedEggless && String(prod?.name || '').toLowerCase().includes('fruit flavour')
@@ -97,21 +87,25 @@ export function normalizeProductEggless<T extends Record<string, any>>(prod: T):
       : prod.availableFlavours;
 
   const allergens = Array.isArray(prod.allergens) ? [...prod.allergens] : [];
-  if (!hasEggless && !allergens.includes('Egg')) {
+  if (!isDedicatedEggless && !allergens.includes('Egg')) {
     allergens.push('Egg');
   }
 
+  const prodSlug = String(prod?.slug || '').toLowerCase();
+  const sharedImage = isDedicatedEggless ? EGGLESS_SHARED_IMAGES[prodSlug] : undefined;
+  const images =
+    Array.isArray(prod.images) && prod.images.length > 0
+      ? prod.images
+      : sharedImage
+        ? [sharedImage]
+        : prod.images;
+
   return {
     ...prod,
-    egglessAvailable: hasEggless,
+    egglessAvailable: isDedicatedEggless,
     eggOptionAvailable: !isDedicatedEggless,
-    ...(hasEggless && egglessWeightPrices
-      ? {
-          egglessBasePrice: menuPrice ? menuPrice.p500 : prod.basePrice,
-          egglessWeightPrices,
-        }
-      : {}),
     availableFlavours: nextFlavours,
     allergens,
+    images,
   };
 }
