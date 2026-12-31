@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import { User, UserRole } from '../models/User.js';
@@ -48,15 +49,18 @@ export const seedDatabase = async () => {
     // 2. Super Admin User
     const existingAdmin = await User.findOne({ email: 'admin@chefscakeworld.com' });
     if (!existingAdmin) {
+      const adminSeedPass =
+        (process.env.SEED_ADMIN_PASSWORD || '').trim() ||
+        crypto.randomBytes(16).toString('base64url');
       await User.create({
         name: "Chef's Executive Director",
         email: 'admin@chefscakeworld.com',
         phone: '+91 98470 12345',
-        password: 'AdminPassword@123',
+        password: adminSeedPass,
         role: UserRole.SUPER_ADMIN,
         isActive: true
       });
-      console.log('[Seed] Super Admin user created: admin@chefscakeworld.com / AdminPassword@123');
+      console.log('[Seed] Super Admin user created for admin@chefscakeworld.com (password sourced from SEED_ADMIN_PASSWORD or generated)');
     }
 
     // 3. Total 7 Active Branches
@@ -204,11 +208,14 @@ export const seedDatabase = async () => {
       const existingMgr = await User.findOne({ email: mgrEmail });
       if (!existingMgr && savedBranch) {
         const shortName = b.name.replace(/^Chef's Cake World,\s*/i, '').trim();
+        const storeSeedPass =
+          (process.env.SEED_STORE_PASSWORD || '').trim() ||
+          crypto.randomBytes(16).toString('base64url');
         await User.create({
           name: `${shortName} Store Admin`,
           email: mgrEmail,
           phone: `+91 9000000${b.branchCode.slice(-2)}`.padEnd(13, '0'),
-          password: 'Store@123',
+          password: storeSeedPass,
           role: UserRole.BRANCH_MANAGER,
           branchId: savedBranch._id,
           branchCode: b.branchCode,

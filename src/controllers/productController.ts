@@ -3,6 +3,7 @@ import { Product } from '../models/Product.js';
 import { Category } from '../models/Category.js';
 import { Review } from '../models/Review.js';
 import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
+import { normalizeProductEggless } from '../seed/egglessConfig.js';
 
 const resolveActiveProduct = async (slugOrId: string) => {
   let product = await Product.findOne({ slug: slugOrId, isActive: true });
@@ -10,22 +11,6 @@ const resolveActiveProduct = async (slugOrId: string) => {
     product = await Product.findOne({ _id: slugOrId, isActive: true });
   }
   return product;
-};
-
-const normalizePlumProduct = <T extends Record<string, any>>(prod: T): T => {
-  const catSlug = prod?.category?.slug || prod?.categorySlug;
-  const catName = String(prod?.category?.name || prod?.categoryName || '').toLowerCase();
-  if (catSlug === 'plum-cakes' || catName.includes('plum')) {
-    const allergens = Array.isArray(prod.allergens) ? [...prod.allergens] : [];
-    if (!allergens.includes('Egg')) allergens.push('Egg');
-    return {
-      ...prod,
-      egglessAvailable: false,
-      eggOptionAvailable: true,
-      allergens,
-    };
-  }
-  return prod;
 };
 
 export const getProducts = async (req: Request, res: Response): Promise<void> => {
@@ -130,14 +115,18 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
       res.set('Cache-Control', 'private, no-store');
     }
 
+    const normalizedProducts = products
+      .map((p: any) => normalizeProductEggless(p))
+      .filter((p: any) => (eggless === 'true' ? Boolean(p.egglessAvailable) : true));
+
     res.status(200).json({
       success: true,
-      products: products.map((p: any) => normalizePlumProduct(p)),
+      products: normalizedProducts,
       pagination: {
-        total: totalCount,
+        total: eggless === 'true' ? normalizedProducts.length : totalCount,
         page: pageNum,
         limit: limitNum,
-        totalPages: Math.ceil(totalCount / limitNum)
+        totalPages: Math.ceil((eggless === 'true' ? normalizedProducts.length : totalCount) / limitNum)
       }
     });
   } catch (error: any) {
@@ -172,8 +161,8 @@ export const getProductBySlug = async (req: Request, res: Response): Promise<voi
     res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
     res.status(200).json({
       success: true,
-      product: normalizePlumProduct(product),
-      relatedProducts: relatedProducts.map((p: any) => normalizePlumProduct(p))
+      product: normalizeProductEggless(product),
+      relatedProducts: relatedProducts.map((p: any) => normalizeProductEggless(p))
     });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error fetching product' });

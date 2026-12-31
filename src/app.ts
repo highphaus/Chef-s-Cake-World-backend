@@ -23,31 +23,34 @@ export const createApp = (): Application => {
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
   // CORS configuration
-  const allowedOrigins = [
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
-    'http://localhost:3001',
-    'http://127.0.0.1:3001',
+  const isProd = process.env.NODE_ENV === 'production';
+  const prodOrigins = [
     'https://www.chefscakeworld.com',
     'https://chefscakeworld.com',
     'https://chefscakeworld.vercel.app',
     'https://chef-s-cake-world.vercel.app',
-    process.env.CLIENT_URL || ''
+    process.env.CLIENT_URL || '',
   ].filter(Boolean);
+  const devOrigins = [
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'http://localhost:3001',
+    'http://127.0.0.1:3001',
+  ];
+  const allowedOrigins = isProd ? prodOrigins : [...prodOrigins, ...devOrigins];
 
   app.use(
     cors({
       origin: (origin, callback) => {
-        // Allow requests with no origin (like mobile apps, curl, or SSR)
         if (!origin || allowedOrigins.includes(origin)) {
           callback(null, true);
         } else {
-          callback(null, true); // Permissive in dev/staging
+          callback(new Error(`Origin ${origin} is not allowed by CORS`));
         }
       },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization', 'x-guest-id']
+      allowedHeaders: ['Content-Type', 'Authorization', 'x-guest-id', 'x-order-token', 'x-quote-token']
     })
   );
 

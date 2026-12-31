@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { Cart } from '../models/Cart.js';
 import { Product } from '../models/Product.js';
 import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
+import { EXCEL_SEED_PRODUCTS } from '../seed/excelSeedProducts.js';
 
 // Weight price multiplier logic
 export const calculateVariantPrice = (basePrice: number, weight: string): number => {
@@ -93,8 +94,37 @@ export const addToCart = async (req: AuthenticatedRequest, res: Response): Promi
 
     const resolvedProductId = product._id.toString();
 
-    // Secure price calculation from DB
-    const calculatedUnitPrice = calculateVariantPrice(product.basePrice, selectedWeight);
+    // Secure price calculation from DB & Eggless menu config
+    const excelMatch = EXCEL_SEED_PRODUCTS.find(
+      (p) => p.slug === product.slug || p.name.toLowerCase() === String(product.name || '').toLowerCase()
+    );
+    const weightLower = String(selectedWeight || '').toLowerCase().trim();
+    const useEgglessPrice = Boolean(isEggless && excelMatch?.egglessAvailable);
+    const weightMap = useEgglessPrice
+      ? excelMatch?.egglessWeightPrices
+      : excelMatch?.weightPrices || (product as any).weightPrices;
+    const mappedWeightPrice = weightMap
+      ? weightMap[selectedWeight] ||
+        (weightLower.includes('500') || weightLower.includes('0.5')
+          ? weightMap['500g'] || weightMap['0.5 kg']
+          : weightLower.includes('1 kg') || weightLower === '1kg'
+          ? weightMap['1 kg']
+          : weightLower.includes('400')
+          ? weightMap['400g']
+          : weightLower.includes('800')
+          ? weightMap['800g']
+          : weightLower.includes('piece')
+          ? weightMap['1 Piece']
+          : undefined)
+      : undefined;
+    const fallbackBase =
+      useEgglessPrice && excelMatch?.egglessBasePrice
+        ? excelMatch.egglessBasePrice
+        : product.basePrice;
+    const calculatedUnitPrice =
+      typeof mappedWeightPrice === 'number' && mappedWeightPrice > 0
+        ? mappedWeightPrice
+        : calculateVariantPrice(fallbackBase, selectedWeight);
     const parsedQty = Math.max(1, Number(quantity));
 
     let cart = userId ? await Cart.findOne({ userId }) : await Cart.findOne({ guestId });

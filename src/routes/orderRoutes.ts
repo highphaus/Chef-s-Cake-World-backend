@@ -52,7 +52,7 @@ router.get(
   getBranchOrders
 );
 router.get('/:id/item-image/:index', getOrderItemImage);
-router.get('/:id', getOrderById);
+router.get('/:id', optionalAuthenticate, getOrderById);
 router.put(
   '/:id',
   authenticate,

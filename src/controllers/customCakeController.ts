@@ -2,7 +2,9 @@ import { Request, Response } from 'express';
 import { CustomCakeRequest, CustomCakeStatus } from '../models/CustomCakeRequest.js';
 import { Branch } from '../models/Branch.js';
 import { Order, OrderStatus, PaymentMethod, PaymentStatus } from '../models/Order.js';
+import { UserRole } from '../models/User.js';
 import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
+import { generateQuoteResponseToken, verifyQuoteResponseToken } from '../config/security.js';
 
 export const submitCustomCakeRequest = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -66,6 +68,7 @@ export const submitCustomCakeRequest = async (req: Request, res: Response): Prom
       success: true,
       message: 'Your custom cake request has been submitted! Our master cake artisan will review and provide a quotation shortly.',
       requestNumber: customRequest.requestNumber,
+      responseToken: generateQuoteResponseToken(customRequest.requestNumber),
       customRequest
     });
   } catch (error: any) {
@@ -79,7 +82,21 @@ export const getCustomCakeRequests = async (req: AuthenticatedRequest, res: Resp
     if (req.query.status) {
       filter.status = req.query.status;
     }
-    const requests = await CustomCakeRequest.find(filter).populate('preferredBranchId', 'name city').sort({ createdAt: -1 });
+    const rawRequests = await CustomCakeRequest.find(filter)
+      .populate('preferredBranchId', 'name city')
+      .sort({ createdAt: -1 })
+      .limit(100)
+      .lean();
+    const requests = rawRequests.map((r: any) => ({
+      ...r,
+      referenceImages: Array.isArray(r.referenceImages)
+        ? r.referenceImages.map((src: string, idx: number) =>
+            typeof src === 'string' && src.startsWith('data:image/')
+              ? `/api-proxy/custom-cakes/public/${encodeURIComponent(r.requestNumber)}/image/${idx}`
+              : src
+          )
+        : [],
+    }));
     res.status(200).json({ success: true, requests });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error retrieving custom cake requests' });
@@ -119,14 +136,57 @@ export const provideQuotation = async (req: AuthenticatedRequest, res: Response)
   }
 };
 
-export const respondToQuotation = async (req: Request, res: Response): Promise<void> => {
+export const respondToQuotation = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
-    const { action } = req.body; // 'ACCEPT' or 'REJECT'
+    const { action, responseToken, email, mobile } = req.body || {};
+
+    if (action !== 'ACCEPT' && action !== 'REJECT') {
+      res.status(400).json({ success: false, message: 'Invalid action. Must be ACCEPT or REJECT.' });
+      return;
+    }
 
     const customRequest = await CustomCakeRequest.findById(id);
     if (!customRequest) {
       res.status(404).json({ success: false, message: 'Request not found' });
+      return;
+    }
+
+    const headerToken = (req.headers['x-quote-token'] as string) || responseToken;
+    const isAdmin = Boolean(
+      req.user &&
+        [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.BRANCH_MANAGER].includes(req.user.role)
+    );
+    const isOwnerUser = Boolean(
+      req.user &&
+        customRequest.email &&
+        req.user.email &&
+        customRequest.email.toLowerCase() === req.user.email.toLowerCase()
+    );
+    const hasValidQuoteToken = verifyQuoteResponseToken(headerToken, customRequest.requestNumber);
+    const matchesContactPair = Boolean(
+      email &&
+        mobile &&
+        customRequest.email &&
+        customRequest.mobile &&
+        String(email).toLowerCase().trim() === customRequest.email.toLowerCase().trim() &&
+        String(mobile).replace(/\D/g, '').slice(-10) ===
+          customRequest.mobile.replace(/\D/g, '').slice(-10)
+    );
+
+    if (!isAdmin && !isOwnerUser && !hasValidQuoteToken && !matchesContactPair) {
+      res.status(401).json({
+        success: false,
+        message: 'Authorization required to respond to this quotation.',
+      });
+      return;
+    }
+
+    if (customRequest.status !== CustomCakeStatus.QUOTED) {
+      res.status(400).json({
+        success: false,
+        message: 'Only inquiries with an active quotation can be responded to.',
+      });
       return;
     }
 
@@ -158,7 +218,7 @@ export const getPublicCustomCakeByNumber = async (req: Request, res: Response): 
   try {
     const { requestNumber } = req.params;
     const doc = await CustomCakeRequest.findOne({ requestNumber: String(requestNumber || '').trim() })
-      .select('requestNumber customerName occasion flavour weight shape theme isEggless cakeDesignDescription referenceImages deliveryDate deliveryLocation pincode status createdAt')
+      .select('requestNumber occasion flavour weight shape theme isEggless cakeDesignDescription referenceImages deliveryDate pincode status createdAt')
       .lean();
     if (!doc) {
       res.status(404).json({ success: false, message: 'Custom cake inquiry not found.' });

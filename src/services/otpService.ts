@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import mongoose from 'mongoose';
 import { OtpVerification, OtpPurpose } from '../models/OtpVerification.js';
+import { getJwtSecret } from '../config/security.js';
 
 interface MemoryOtpRecord {
   email: string;
@@ -39,9 +40,8 @@ export const generateOtpCode = (): string => {
 };
 
 const hashOtp = (email: string, purpose: OtpPurpose, otp: string): string => {
-  const secret = process.env.JWT_SECRET || 'chefscakeworld_default_jwt_secret_2026';
   return crypto
-    .createHmac('sha256', secret)
+    .createHmac('sha256', getJwtSecret())
     .update(`${email.toLowerCase().trim()}:${purpose}:${otp.trim()}`)
     .digest('hex');
 };

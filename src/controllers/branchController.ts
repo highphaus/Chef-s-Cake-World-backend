@@ -20,6 +20,14 @@ const sanitizeBranchDoc = <T extends Record<string, any>>(branch: T): T => {
     name: isKl07 ? "Chef's Cake World, Alamcode" : normalizeBranchText(branch.name),
     city: isKl07 ? 'Alamcode' : normalizeBranchText(branch.city),
     address: normalizeBranchText(branch.address),
+    pincode:
+      isKl07 && String(branch.pincode || '').trim() === '695101'
+        ? '695102'
+        : branch.pincode,
+    email:
+      isKl07 || /attingal/i.test(String(branch.email || ''))
+        ? 'chefs.cakeworld@gmail.com'
+        : branch.email,
     image:
       branch.image && !/attingal/i.test(String(branch.image))
         ? branch.image

@@ -6,14 +6,23 @@ import { Branch } from '../models/Branch.js';
 import { Product } from '../models/Product.js';
 import { Cart } from '../models/Cart.js';
 import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
+import { UserRole } from '../models/User.js';
+import { generateOrderAccessToken, verifyOrderAccessToken } from '../config/security.js';
 import { resolveBranchByPincode } from '../services/branchLocator.js';
 import { createRazorpayOrder } from '../services/razorpayService.js';
 import { dispatchOrderCreatedNotifications, dispatchOrderStatusChangeNotification } from '../services/notificationService.js';
 import { calculateVariantPrice } from './cartController.js';
 import { EXCEL_SEED_PRODUCTS } from '../seed/excelSeedProducts.js';
 
-const getExcelPriceForWeight = (excelItem: (typeof EXCEL_SEED_PRODUCTS)[number], weight: string): number => {
-  const wp = excelItem.weightPrices || {};
+const getExcelPriceForWeight = (
+  excelItem: (typeof EXCEL_SEED_PRODUCTS)[number],
+  weight: string,
+  isEggless = false
+): number => {
+  const wp =
+    isEggless && excelItem.egglessWeightPrices
+      ? excelItem.egglessWeightPrices
+      : excelItem.weightPrices || {};
   if (typeof wp[weight] === 'number' && wp[weight] > 0) return wp[weight];
   const lower = String(weight || '').toLowerCase().trim();
   if (lower.includes('piece') && wp['1 Piece']) return wp['1 Piece'];
@@ -21,7 +30,11 @@ const getExcelPriceForWeight = (excelItem: (typeof EXCEL_SEED_PRODUCTS)[number],
   if (lower.includes('800') && wp['800g']) return wp['800g'];
   if ((lower.includes('500') || lower.includes('0.5')) && wp['500g']) return wp['500g'];
   if (lower.includes('1 kg') && wp['1 kg']) return wp['1 kg'];
-  return calculateVariantPrice(excelItem.basePrice, weight || '500g');
+  const base =
+    isEggless && typeof excelItem.egglessBasePrice === 'number' && excelItem.egglessBasePrice > 0
+      ? excelItem.egglessBasePrice
+      : excelItem.basePrice;
+  return calculateVariantPrice(base, weight || '500g');
 };
 
 export const createOrder = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
@@ -154,18 +167,24 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       let resolvedImage = item.productImage || '';
       let resolvedSlug = slug || pid;
 
+      const itemIsEggless = Boolean(item.isEggless);
+
       if (dbProd) {
         resolvedName = dbProd.name;
         resolvedImage = resolvedImage || dbProd.images?.[0] || '';
         resolvedSlug = dbProd.slug;
         verifiedUnitPrice = excelProd
-          ? getExcelPriceForWeight(excelProd, weight)
+          ? getExcelPriceForWeight(excelProd, weight, itemIsEggless && Boolean(excelProd.egglessAvailable))
           : calculateVariantPrice(dbProd.basePrice, weight);
       } else if (excelProd) {
         resolvedName = excelProd.name;
         resolvedImage = resolvedImage || excelProd.images?.[0] || '';
         resolvedSlug = excelProd.slug;
-        verifiedUnitPrice = getExcelPriceForWeight(excelProd, weight);
+        verifiedUnitPrice = getExcelPriceForWeight(
+          excelProd,
+          weight,
+          itemIsEggless && Boolean(excelProd.egglessAvailable)
+        );
       } else if (isCustomOrAddon || Number(item.unitPrice) > 0) {
         const isCustomCake = pid.startsWith('custom-cake') || slug === 'custom-cake';
         const rounded = Math.round(Number(item.unitPrice) || 0);
@@ -307,6 +326,7 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
     res.status(201).json({
       success: true,
       message: 'Order created successfully!',
+      accessToken: generateOrderAccessToken(order.orderNumber),
       order: {
         id: order._id,
         orderNumber: order.orderNumber,
@@ -360,7 +380,7 @@ export const getMyOrders = async (req: AuthenticatedRequest, res: Response): Pro
   }
 };
 
-export const getOrderById = async (req: Request, res: Response): Promise<void> => {
+export const getOrderById = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const orFilters: any[] = [{ orderNumber: id }];
@@ -371,6 +391,36 @@ export const getOrderById = async (req: Request, res: Response): Promise<void> =
 
     if (!order) {
       res.status(404).json({ success: false, message: 'Order not found.' });
+      return;
+    }
+
+    const tokenParam =
+      (req.headers['x-order-token'] as string) ||
+      (typeof req.query.token === 'string' ? req.query.token : '');
+
+    const adminRoles: string[] = [
+      UserRole.SUPER_ADMIN,
+      UserRole.ADMIN,
+      UserRole.BRANCH_MANAGER,
+      UserRole.BRANCH_STAFF,
+      UserRole.DELIVERY_STAFF,
+    ];
+    const isStaff = Boolean(req.user && adminRoles.includes(req.user.role));
+    const isOwner = Boolean(
+      req.user &&
+        ((order.customer?.userId &&
+          String(order.customer.userId) === String(req.user._id)) ||
+          (order.customer?.email &&
+            req.user.email &&
+            order.customer.email.toLowerCase() === req.user.email.toLowerCase()))
+    );
+    const hasValidOrderToken = verifyOrderAccessToken(tokenParam, order.orderNumber);
+
+    if (!isStaff && !isOwner && !hasValidOrderToken) {
+      res.status(401).json({
+        success: false,
+        message: 'Authentication or valid order access token is required to view this order.',
+      });
       return;
     }
 
@@ -556,6 +606,22 @@ export const getOrderItemImage = async (req: Request, res: Response): Promise<vo
   }
 };
 
+const stripInlineOrderImages = (orders: any[]) =>
+  orders.map((ord) => {
+    if (!ord || !Array.isArray(ord.items)) return ord;
+    return {
+      ...ord,
+      items: ord.items.map((item: any, idx: number) =>
+        item && typeof item.productImage === 'string' && item.productImage.startsWith('data:image/')
+          ? {
+              ...item,
+              productImage: `/api-proxy/orders/${encodeURIComponent(ord.orderNumber || String(ord._id))}/item-image/${idx}`,
+            }
+          : item
+      ),
+    };
+  });
+
 export const getBranchOrders = async (req: Request, res: Response): Promise<void> => {
   try {
     const branchKey = String(req.params.branchCode || '').trim();
@@ -567,19 +633,20 @@ export const getBranchOrders = async (req: Request, res: Response): Promise<void
       ? branchDoc.name.replace(/^Chef's Cake World[\s,\-]+/i, '').trim()
       : branchKey;
 
-    const orders = await Order.find({
+    const rawOrders = await Order.find({
       $or: [
         ...(branchDoc ? [{ 'branch.branchId': branchDoc._id }] : []),
         { 'branch.branchId': branchKey.toUpperCase() },
         { 'branch.branchName': { $regex: shortToken, $options: 'i' } }
       ]
     })
+      .select('-timeline -__v')
       .sort({ createdAt: -1 })
       .limit(100)
       .lean();
 
     res.set('Cache-Control', 'private, no-store');
-    res.status(200).json({ success: true, orders });
+    res.status(200).json({ success: true, orders: stripInlineOrderImages(rawOrders) });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error fetching branch orders' });
   }
@@ -587,15 +654,15 @@ export const getBranchOrders = async (req: Request, res: Response): Promise<void
 
 export const getAllOrdersAdmin = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {
-    const limit = Math.min(250, Math.max(1, Number(req.query.limit) || 200));
-    const orders = await Order.find()
+    const limit = Math.min(150, Math.max(1, Number(req.query.limit) || 120));
+    const rawOrders = await Order.find()
       .select('-timeline -__v')
       .sort({ createdAt: -1 })
       .limit(limit)
       .lean();
 
     res.set('Cache-Control', 'private, no-store');
-    res.status(200).json({ success: true, orders });
+    res.status(200).json({ success: true, orders: stripInlineOrderImages(rawOrders) });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error fetching admin orders' });
   }

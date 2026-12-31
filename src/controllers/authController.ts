@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { User, UserRole } from '../models/User.js';
 import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
+import { getJwtSecret } from '../config/security.js';
 import {
   createAndStoreOtp,
   verifyStoredOtp,
@@ -11,8 +12,6 @@ import {
   maskEmail,
 } from '../services/otpService.js';
 import { OtpPurpose } from '../models/OtpVerification.js';
-
-const getJwtSecret = () => process.env.JWT_SECRET || 'chefscakeworld_default_jwt_secret_2026';
 
 const generateToken = (userId: string, role: string): string => {
   const secret = getJwtSecret();

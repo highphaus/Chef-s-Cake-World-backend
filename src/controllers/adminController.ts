@@ -72,6 +72,21 @@ export const getDashboardOverview = async (req: AuthenticatedRequest, res: Respo
       };
     });
 
+    const safeRecentOrders = recentOrders.map((ord: any) => {
+      if (!ord || !Array.isArray(ord.items)) return ord;
+      return {
+        ...ord,
+        items: ord.items.map((item: any, idx: number) =>
+          item && typeof item.productImage === 'string' && item.productImage.startsWith('data:image/')
+            ? {
+                ...item,
+                productImage: `/api-proxy/orders/${encodeURIComponent(ord.orderNumber || String(ord._id))}/item-image/${idx}`,
+              }
+            : item
+        ),
+      };
+    });
+
     res.set('Cache-Control', 'private, no-store');
     res.status(200).json({
       success: true,
@@ -88,7 +103,7 @@ export const getDashboardOverview = async (req: AuthenticatedRequest, res: Respo
         totalCustomers
       },
       branchPerformance,
-      recentOrders,
+      recentOrders: safeRecentOrders,
       recentAttempts,
       bestSellers
     });

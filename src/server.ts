@@ -1,8 +1,10 @@
 import dotenv from 'dotenv';
 import { createApp } from './app.js';
 import { connectDB } from './config/db.js';
+import { validateSecurityEnv } from './config/security.js';
 
 dotenv.config();
+validateSecurityEnv();
 
 const PORT = Number(process.env.PORT) || 5000;
 

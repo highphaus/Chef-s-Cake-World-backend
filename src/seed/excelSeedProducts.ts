@@ -1,3 +1,5 @@
+import { normalizeProductEggless } from './egglessConfig.js';
+
 export interface ExcelSeedItem {
   name: string;
   slug: string;
@@ -7,6 +9,8 @@ export interface ExcelSeedItem {
   subcategorySlug: string;
   basePrice: number;
   weightPrices: Record<string, number>;
+  egglessBasePrice?: number;
+  egglessWeightPrices?: Record<string, number>;
   images: string[];
   availableWeights: string[];
   availableFlavours: string[];
@@ -23,7 +27,7 @@ export interface ExcelSeedItem {
   reviewCount: number;
 }
 
-export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
+const RAW_EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
   {
     "name": "Vancho",
     "slug": "vancho",
@@ -5098,3 +5102,7 @@ export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = [
     "reviewCount": 37
   }
 ];
+
+export const EXCEL_SEED_PRODUCTS: ExcelSeedItem[] = RAW_EXCEL_SEED_PRODUCTS.map((item) =>
+  normalizeProductEggless(item)
+);

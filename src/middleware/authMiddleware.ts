@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { User, IUserDocument } from '../models/User.js';
+import { getJwtSecret } from '../config/security.js';
 
 export interface AuthenticatedRequest extends Request {
   user?: IUserDocument;
@@ -21,7 +22,7 @@ export const authenticate = async (req: AuthenticatedRequest, res: Response, nex
       return;
     }
 
-    const secret = process.env.JWT_SECRET || 'chefscakeworld_default_jwt_secret_2026';
+    const secret = getJwtSecret();
     const decoded = jwt.verify(token, secret) as { id: string; role: string };
 
     const user = await User.findById(decoded.id);
@@ -48,7 +49,7 @@ export const optionalAuthenticate = async (req: AuthenticatedRequest, res: Respo
     }
 
     if (token) {
-      const secret = process.env.JWT_SECRET || 'chefscakeworld_default_jwt_secret_2026';
+      const secret = getJwtSecret();
       const decoded = jwt.verify(token, secret) as { id: string };
       const user = await User.findById(decoded.id);
       if (user && user.isActive) {
